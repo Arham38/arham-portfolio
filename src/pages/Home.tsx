@@ -1,55 +1,21 @@
-import { About, Hero } from '@/components/sections'
-import { Badge, Button, Card, Container, SectionHeading, Tag } from '@/components/ui'
+import { Helmet } from 'react-helmet-async'
+import { About, Hero, Projects } from '@/components/sections'
+import { Container, SectionHeading, Tag } from '@/components/ui'
 import { experience } from '@/data/experience'
 import { profile } from '@/data/profile'
-import { projects } from '@/data/projects'
 import { skills } from '@/data/skills'
 
 export function Home() {
   return (
     <>
+      <Helmet>
+        <title>{`${profile.name} — ${profile.titles.slice(0, 2).join(' | ')}`}</title>
+        <meta name="description" content={profile.summary} />
+      </Helmet>
+
       <Hero />
       <About />
-
-      <section
-        id="projects"
-        aria-labelledby="projects-heading"
-        className="border-t border-border py-16 md:py-24"
-      >
-        <Container>
-          <SectionHeading id="projects-heading" eyebrow="Projects" title="Selected work" />
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <Card key={project.slug} interactive className="flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs text-muted">{project.type}</span>
-                    {project.status === 'in-progress' && (
-                      <Badge variant="status" dot>
-                        In progress
-                      </Badge>
-                    )}
-                  </div>
-                  <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-text">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{project.tagline}</p>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 3).map((item) => (
-                      <Tag key={item}>{item}</Tag>
-                    ))}
-                  </div>
-                  <Button as="link" to={`/projects/${project.slug}`} variant="ghost" size="sm">
-                    View
-                  </Button>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Projects />
 
       <section
         id="experience"
