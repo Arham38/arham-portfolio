@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, Download, Github, Mail, Phone } from 'lucide-react'
+import { Check, Copy, Github, Mail, Phone } from 'lucide-react'
 import { BlurFade, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
 
@@ -123,20 +123,11 @@ export function Contact() {
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
-                <a
-                  href={profile.resumeUrl}
-                  download="Muhammad_Arham.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                >
-                  <Download size={13} strokeWidth={2} aria-hidden="true" />
-                  <span>Download Resume</span>
-                </a>
-
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-3.5 py-1.5 text-xs font-medium text-text shadow-sm transition-colors hover:border-muted/50 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:bg-bg"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   {copied ? (
                     <Check size={13} strokeWidth={2} aria-hidden="true" />

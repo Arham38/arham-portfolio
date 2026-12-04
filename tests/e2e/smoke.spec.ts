@@ -127,17 +127,9 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     await expect(page.getByRole('heading', { level: 1, name: /page not found/i })).toBeVisible()
   })
 
-  test('resume PDF link returns HTTP 200', async ({ page, request }) => {
+  test('does not expose resume links on the page', async ({ page }) => {
     await page.goto('/')
-    const resumeHref = await page
-      .getByRole('link', { name: /resume/i })
-      .first()
-      .getAttribute('href')
-    expect(resumeHref).toBe(profile.resumeUrl)
-
-    const response = await request.get(profile.resumeUrl)
-    expect(response.status()).toBe(200)
-    expect(response.headers()['content-type']).toContain('application/pdf')
+    await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)
   })
 
   test('passes axe-core accessibility checks on home and case study', async ({ page }) => {
