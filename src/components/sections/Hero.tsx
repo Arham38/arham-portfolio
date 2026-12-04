@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BlurFade, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
 
@@ -11,8 +12,9 @@ function getInitials(name: string): string {
 }
 
 export function Hero() {
-  const avatarUrl: string | undefined = undefined
+  const [imgFailed, setImgFailed] = useState(false)
   const initials = getInitials(profile.name)
+  const showAvatar = Boolean(profile.avatar) && !imgFailed
 
   return (
     <section className="pb-10 pt-16 sm:pb-12 sm:pt-24">
@@ -35,13 +37,15 @@ export function Hero() {
 
           <BlurFade inView={false} delay={0.16} className="shrink-0">
             <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-border bg-surface shadow-sm ring-2 ring-border/70 ring-offset-2 ring-offset-bg sm:h-28 sm:w-28">
-              {avatarUrl ? (
+              {showAvatar ? (
                 <img
-                  src={avatarUrl}
+                  src={profile.avatar}
                   alt={profile.name}
                   width={112}
                   height={112}
-                  className="h-full w-full object-cover"
+                  decoding="async"
+                  onError={() => setImgFailed(true)}
+                  className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <span
