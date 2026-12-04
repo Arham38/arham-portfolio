@@ -18,9 +18,32 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     })
 
     await page.goto('/')
+    const h1 = page.getByRole('heading', { level: 1, name: new RegExp(profile.name) })
+    await expect(h1).toBeVisible()
+    const h1Metrics = await h1.evaluate((el) => {
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const tops = new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top)))
+      return {
+        visualLines: tops.size,
+        overflows: el.scrollWidth > el.clientWidth,
+      }
+    })
+    expect(h1Metrics.visualLines).toBe(1)
+    expect(h1Metrics.overflows).toBe(false)
+
     await expect(
-      page.getByRole('heading', { level: 1, name: new RegExp(profile.name) }),
-    ).toBeVisible()
+      page.locator('#about').getByRole('link', { name: 'University of Central Punjab' }),
+    ).toHaveAttribute('href', 'https://www.google.com/search?q=University+of+Central+Punjab')
+    await expect(page.locator('#about').getByRole('link', { name: 'React.js' })).toHaveAttribute(
+      'href',
+      'https://react.dev/',
+    )
+    await expect(
+      page
+        .locator('#about')
+        .getByRole('link', { name: 'Full Stack / MERN Stack Developer internship' }),
+    ).toHaveAttribute('href', '#contact')
 
     const sectionHeadings = await page.locator('main h2').allTextContents()
     expect(sectionHeadings).toEqual([

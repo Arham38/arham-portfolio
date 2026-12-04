@@ -29,7 +29,15 @@ export function Education() {
               <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold tracking-tight text-text sm:text-base">
-                    {profile.education.school}, Lahore
+                    <a
+                      href="https://www.google.com/search?q=University+of+Central+Punjab"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-sm transition-colors hover:underline hover:decoration-muted/60 hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                    >
+                      {profile.education.school}
+                    </a>
+                    , Lahore
                   </h3>
                   <p className="mt-0.5 text-xs text-muted sm:text-sm">
                     Bachelor of Science in Software Engineering (BSSE), CGPA 3.13/4.00
