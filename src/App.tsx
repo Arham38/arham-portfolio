@@ -10,9 +10,6 @@ import { NotFound } from '@/pages/NotFound'
 const ProjectDetail = lazy(() =>
   import('@/pages/ProjectDetail').then((module) => ({ default: module.ProjectDetail })),
 )
-const DesignSystem = lazy(() =>
-  import('@/pages/DesignSystem').then((module) => ({ default: module.DesignSystem })),
-)
 
 function RouteFallback() {
   return (
@@ -35,7 +32,6 @@ export function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/projects/:slug" element={<ProjectDetail />} />
-                {import.meta.env.DEV && <Route path="/design" element={<DesignSystem />} />}
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
