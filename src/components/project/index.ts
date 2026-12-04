@@ -1,0 +1,8 @@
+export { Gallery } from './Gallery'
+export type { GalleryProps } from './Gallery'
+export { ProjectCard } from './ProjectCard'
+export type { ProjectCardProps } from './ProjectCard'
+export { ProjectMeta } from './ProjectMeta'
+export type { ProjectMetaProps } from './ProjectMeta'
+export { TechStack } from './TechStack'
+export type { TechStackProps } from './TechStack'
