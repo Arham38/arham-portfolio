@@ -8,15 +8,14 @@ import {
   Projects,
   Skills,
 } from '@/components/sections'
-import { profile } from '@/data/profile'
-import { getPersonJsonLd } from '@/lib/seo'
+import { getPersonJsonLd, HOME_DESCRIPTION, HOME_TITLE } from '@/lib/seo'
 
 export function Home() {
   return (
     <>
       <Seo
-        title={`${profile.name} — ${profile.titles.slice(0, 2).join(' | ')}`}
-        description={profile.summary}
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         pathname="/"
         jsonLd={getPersonJsonLd()}
       />

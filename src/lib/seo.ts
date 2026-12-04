@@ -6,6 +6,16 @@ export const SITE_URL = (rawSiteUrl || 'https://muhammad-arham-portfolio.vercel.
   '',
 )
 export const OG_IMAGE_URL = `${SITE_URL}/images/og/og.png`
+export const HOME_TITLE = 'Muhammad Arham | MERN Stack Developer in Lahore'
+export const HOME_DESCRIPTION =
+  'Final-year Software Engineering student and MERN Stack Developer in Lahore building secure, scalable web apps with React, Node.js, Express, and MongoDB.'
+
+export function resolveOgImageUrl(image?: string): string {
+  if (!image) return OG_IMAGE_URL
+  if (/^https?:\/\//i.test(image)) return image
+  const normalized = image.startsWith('/') ? image : `/${image}`
+  return `${SITE_URL}${normalized}`
+}
 
 export function buildCanonicalUrl(pathname: string): string {
   const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`
@@ -18,6 +28,12 @@ export function getPersonJsonLd() {
     '@type': 'Person',
     name: profile.name,
     jobTitle: profile.titles[0],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Lahore',
+      addressRegion: 'Punjab',
+      addressCountry: 'PK',
+    },
     url: `${SITE_URL}/`,
     sameAs: [profile.github, profile.linkedin, profile.instagram],
     alumniOf: {
