@@ -28,7 +28,7 @@ test.describe('Portfolio smoke & accessibility suite', () => {
       'Education',
       'Work Experience',
       'Skills',
-      'Projects',
+      'Check out my latest work',
       'Contact',
     ])
 

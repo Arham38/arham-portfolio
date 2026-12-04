@@ -1,6 +1,6 @@
-import { ArrowRight, ExternalLink, Github } from 'lucide-react'
+import { ArrowUpRight, Github, Globe } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Badge, Button, Card, Tag } from '@/components/ui'
+import { Badge } from '@/components/ui'
 import type { Project } from '@/types'
 
 export interface ProjectCardProps {
@@ -8,13 +8,11 @@ export interface ProjectCardProps {
 }
 
 function getProjectInitials(title: string): string {
-  const baseTitle = (title.split('—')[0] ?? title).trim()
+  const baseTitle = (title.split(':')[0] ?? title).trim()
   const words = baseTitle.split(/\s+/).filter(Boolean)
 
   if (words.length >= 2) {
-    const first = words[0]?.[0] ?? ''
-    const second = words[1]?.[0] ?? ''
-    return `${first}${second}`.toUpperCase()
+    return `${words[0]?.[0] ?? ''}${words[1]?.[0] ?? ''}`.toUpperCase()
   }
 
   const single = words[0] ?? ''
@@ -27,45 +25,81 @@ function getProjectInitials(title: string): string {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const visibleStack = project.stack.slice(0, 4)
-  const remainingCount = Math.max(0, project.stack.length - 4)
   const initials = getProjectInitials(project.title)
 
   return (
-    <Card interactive className="flex h-full flex-col overflow-hidden p-0">
-      <Link
-        to={`/projects/${project.slug}`}
-        aria-label={`View case study for ${project.title}`}
-        className="group block border-b border-border bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
-      >
-        <div className="relative aspect-[16/9] w-full overflow-hidden">
-          {project.cover ? (
-            <img
-              src={project.cover}
-              alt={`${project.title} screenshot`}
-              width={800}
-              height={450}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.01] motion-reduce:group-hover:scale-100"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-bg px-6 text-center">
-              <span className="font-mono text-2xl font-semibold tracking-tight text-text transition-colors group-hover:text-accent">
-                {initials}
-              </span>
-              <span className="font-mono text-xs text-muted">{project.type}</span>
-            </div>
-          )}
-        </div>
-      </Link>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-muted/40 hover:shadow-md motion-reduce:hover:translate-y-0 dark:bg-surface">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
+        {project.cover ? (
+          <img
+            src={project.cover}
+            alt={`${project.title} preview`}
+            width={800}
+            height={500}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200/70 px-6 text-center dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-800/80">
+            <span className="text-2xl font-bold tracking-tighter text-text/80">{initials}</span>
+            <span className="font-mono text-[11px] text-muted">{project.type}</span>
+          </div>
+        )}
 
-      <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+        {(project.links.live || project.links.github) && (
+          <div className="relative z-10 flex items-center gap-1.5">
+            <div className="absolute right-3 top-3 flex items-center gap-1.5">
+              {project.links.live && (
+                <a
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} website`}
+                  className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Globe size={11} strokeWidth={2} aria-hidden="true" />
+                  <span>Website</span>
+                </a>
+              )}
+              {project.links.github && (
+                <a
+                  href={project.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} source code on GitHub`}
+                  className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Github size={11} strokeWidth={2} aria-hidden="true" />
+                  <span>Source</span>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs text-muted">
-              {project.type} · {project.period}
-            </span>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="text-base font-bold tracking-tight text-text">
+              <Link
+                to={`/projects/${project.slug}`}
+                className="rounded after:absolute after:inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                {project.title}
+              </Link>
+            </h3>
+            <ArrowUpRight
+              size={16}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-muted transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+            />
+          </div>
+
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <p className="text-xs text-muted">{project.period}</p>
             {project.status === 'in-progress' && (
               <Badge variant="status" dot>
                 In progress
@@ -73,62 +107,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
             )}
           </div>
 
-          <h3 className="mt-2.5 text-xl font-semibold tracking-[-0.02em] text-text">
-            <Link
-              to={`/projects/${project.slug}`}
-              className="rounded transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-            >
-              {project.title}
-            </Link>
-          </h3>
-
-          <p className="mt-2 text-sm leading-6 text-muted">{project.tagline}</p>
+          <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-sm">{project.tagline}</p>
         </div>
 
-        <div className="space-y-4">
-          <div className="flex flex-wrap gap-1.5">
-            {visibleStack.map((tech) => (
-              <Tag key={tech}>{tech}</Tag>
-            ))}
-            {remainingCount > 0 && <Tag>+{remainingCount}</Tag>}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-            <Button as="link" to={`/projects/${project.slug}`} variant="secondary" size="sm">
-              <span>Case study</span>
-              <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
-            </Button>
-
-            {project.links.github && (
-              <Button
-                as="a"
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                size="sm"
-              >
-                <Github size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>GitHub</span>
-              </Button>
-            )}
-
-            {project.links.live && (
-              <Button
-                as="a"
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                size="sm"
-              >
-                <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>Live</span>
-              </Button>
-            )}
-          </div>
+        <div className="flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="inline-flex items-center rounded-md border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-muted dark:bg-bg"
+            >
+              {tech}
+            </span>
+          ))}
         </div>
       </div>
-    </Card>
+    </article>
   )
 }
