@@ -23,7 +23,7 @@ export function Experience() {
             id="experience-heading"
             eyebrow="Experience"
             title="Work history"
-            description="Client engineering experience delivering production-ready full-stack web software."
+            description="Client engineering experience building full-stack web software."
           />
 
           <div className="relative mt-8 space-y-8 pl-6 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-border sm:pl-8">
