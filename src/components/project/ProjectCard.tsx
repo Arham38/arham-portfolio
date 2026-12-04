@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Github, Globe } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui'
+import { cn } from '@/lib/cn'
 import type { Project } from '@/types'
 
 export interface ProjectCardProps {
@@ -26,20 +28,51 @@ function getProjectInitials(title: string): string {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const initials = getProjectInitials(project.title)
+  const imgRef = useRef<HTMLImageElement | null>(null)
+  const [loaded, setLoaded] = useState(false)
+  const [hasError, setHasError] = useState(false)
+
+  useEffect(() => {
+    setHasError(false)
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true)
+    } else {
+      setLoaded(false)
+    }
+  }, [project.cover])
+
+  const showImage = Boolean(project.cover) && !hasError
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-muted/40 hover:shadow-md motion-reduce:hover:translate-y-0 dark:bg-surface">
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface">
-        {project.cover ? (
-          <img
-            src={project.cover}
-            alt={`${project.title} preview`}
-            width={800}
-            height={500}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
-          />
+      <div className="relative aspect-video w-full overflow-hidden rounded-t-2xl border-b border-border bg-surface">
+        {showImage ? (
+          <>
+            {!loaded && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 animate-pulse bg-zinc-200/70 motion-reduce:animate-none dark:bg-zinc-800/70"
+              />
+            )}
+            <img
+              ref={imgRef}
+              src={project.cover}
+              alt={project.coverAlt ?? `${project.title} preview`}
+              width={800}
+              height={450}
+              loading="lazy"
+              decoding="async"
+              onLoad={() => setLoaded(true)}
+              onError={() => {
+                setHasError(true)
+                setLoaded(true)
+              }}
+              className={cn(
+                'h-full w-full object-cover object-top transition-[transform,opacity] duration-300 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+                loaded ? 'opacity-100' : 'opacity-0',
+              )}
+            />
+          </>
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200/70 px-6 text-center dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-800/80">
             <span className="text-2xl font-bold tracking-tighter text-text/80">{initials}</span>

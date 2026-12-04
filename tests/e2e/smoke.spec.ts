@@ -106,6 +106,20 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     expect(errors).toEqual([])
   })
 
+  test('gallery lightbox opens on image click and closes on Escape', async ({ page }) => {
+    await page.goto('/projects/codecraft-academy')
+
+    const firstThumb = page.locator('article button[aria-label^="Open "]').first()
+    await expect(firstThumb).toBeVisible()
+    await firstThumb.click()
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  })
+
   test('unknown route renders NotFound page', async ({ page }) => {
     await page.goto('/does-not-exist')
     await expect(page.getByRole('heading', { level: 1, name: /page not found/i })).toBeVisible()

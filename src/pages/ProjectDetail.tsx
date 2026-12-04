@@ -79,7 +79,12 @@ export function ProjectDetail() {
             )}
           </div>
 
-          <Gallery title={project.title} cover={project.cover} />
+          <Gallery
+            title={project.title}
+            cover={project.cover}
+            coverAlt={project.coverAlt}
+            images={project.gallery}
+          />
 
           <div className="space-y-8">
             <section aria-labelledby="overview-heading">
