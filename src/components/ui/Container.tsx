@@ -13,10 +13,7 @@ export function Container({
   ...props
 }: ContainerProps) {
   return (
-    <Component
-      className={cn('mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8', className)}
-      {...props}
-    >
+    <Component className={cn('mx-auto w-full max-w-container px-6', className)} {...props}>
       {children}
     </Component>
   )

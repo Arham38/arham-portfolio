@@ -7,16 +7,15 @@ const config: Config = {
     container: {
       center: true,
       padding: {
-        DEFAULT: '1rem',
+        DEFAULT: '1.5rem',
         sm: '1.5rem',
-        lg: '2rem',
       },
       screens: {
         sm: '640px',
-        md: '768px',
-        lg: '1024px',
-        xl: '1120px',
-        '2xl': '1120px',
+        md: '720px',
+        lg: '720px',
+        xl: '720px',
+        '2xl': '720px',
       },
     },
     extend: {
@@ -44,7 +43,7 @@ const config: Config = {
         ],
       },
       maxWidth: {
-        container: '1120px',
+        container: '720px',
         prose: '680px',
       },
     },

@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { Dock } from '@/components/layout/Dock'
 import { Footer } from '@/components/layout/Footer'
-import { Navbar } from '@/components/layout/Navbar'
 import { SkipToContent } from '@/components/layout/SkipToContent'
 
 export interface LayoutProps {
@@ -25,13 +25,17 @@ export function Layout({ children }: LayoutProps) {
   }, [pathname, hash])
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-text">
+    <div className="relative flex min-h-screen flex-col bg-bg text-text">
+      <div
+        aria-hidden="true"
+        className="dot-grid-fade pointer-events-none absolute inset-x-0 top-0 h-56 sm:h-72"
+      />
       <SkipToContent />
-      <Navbar />
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="relative flex-1 focus:outline-none">
         {children}
       </main>
       <Footer />
+      <Dock />
     </div>
   )
 }

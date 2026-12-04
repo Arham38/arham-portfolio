@@ -1,0 +1,154 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+import { profile } from '../../src/data/profile'
+import { projects } from '../../src/data/projects'
+
+test.describe('Portfolio smoke & accessibility suite', () => {
+  test('renders hero h1 with name, no console errors, and no horizontal overflow', async ({
+    page,
+  }) => {
+    const errors: string[] = []
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        errors.push(msg.text())
+      }
+    })
+    page.on('pageerror', (err) => {
+      errors.push(err.message)
+    })
+
+    await page.goto('/')
+    await expect(
+      page.getByRole('heading', { level: 1, name: new RegExp(profile.name) }),
+    ).toBeVisible()
+
+    const sectionHeadings = await page.locator('main h2').allTextContents()
+    expect(sectionHeadings).toEqual([
+      'About',
+      'Education',
+      'Work Experience',
+      'Skills',
+      'Check out my latest work',
+      'Get in Touch',
+    ])
+
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    )
+    expect(hasOverflow).toBe(false)
+    expect(errors).toEqual([])
+  })
+
+  test('dock projects button scrolls to projects section', async ({ page }) => {
+    await page.goto('/')
+
+    await page
+      .getByRole('navigation', { name: 'Dock navigation' })
+      .getByRole('link', { name: 'Projects' })
+      .click()
+
+    await expect(page.locator('#projects')).toBeInViewport({ ratio: 0.1 })
+  })
+
+  test('theme toggle defaults to light, switches to dark, and persists across reload', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    const html = page.locator('html')
+    await expect(html).toHaveAttribute('data-theme', 'light')
+
+    const toggleButton = page.getByRole('button', { name: /switch to dark mode/i })
+    await toggleButton.click()
+
+    await expect(html).toHaveAttribute('data-theme', 'dark')
+    await page.reload()
+    await expect(html).toHaveAttribute('data-theme', 'dark')
+  })
+
+  test('work experience item expands on click to reveal bullets', async ({ page }) => {
+    await page.goto('/')
+
+    const toggle = page.locator('#experience').getByRole('button', { name: /JAB LEATHER/i })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.locator('#experience').getByText(/14-category catalog/i)).toBeVisible()
+  })
+
+  test('each project card opens its case-study page and renders expected details', async ({
+    page,
+  }) => {
+    const errors: string[] = []
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text())
+    })
+    page.on('pageerror', (err) => errors.push(err.message))
+
+    for (const project of projects) {
+      await page.goto('/')
+
+      const cardHeading = page.locator('#projects').getByRole('heading', { name: project.title })
+      await expect(cardHeading).toBeVisible()
+      await cardHeading.getByRole('link', { name: project.title }).click()
+
+      await expect(page).toHaveURL(new RegExp(`/projects/${project.slug}$`))
+      await expect(page.getByRole('heading', { level: 1, name: project.title })).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Dock navigation' })).toBeVisible()
+
+      if (project.status === 'in-progress') {
+        await expect(page.getByText('In progress', { exact: true }).first()).toBeVisible()
+        if (project.slug === 'authentixai') {
+          await expect(page.getByText(/planned/i).first()).toBeVisible()
+        }
+      }
+    }
+
+    expect(errors).toEqual([])
+  })
+
+  test('gallery lightbox opens on image click and closes on Escape', async ({ page }) => {
+    await page.goto('/projects/codecraft-academy')
+
+    const firstThumb = page.locator('article button[aria-label^="Open "]').first()
+    await expect(firstThumb).toBeVisible()
+    await firstThumb.click()
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  })
+
+  test('unknown route renders NotFound page', async ({ page }) => {
+    await page.goto('/does-not-exist')
+    await expect(page.getByRole('heading', { level: 1, name: /page not found/i })).toBeVisible()
+  })
+
+  test('does not expose resume links on the page', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)
+  })
+
+  test('passes axe-core accessibility checks on home and case study', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForTimeout(450)
+
+    const homeLightResults = await new AxeBuilder({ page }).analyze()
+    expect(homeLightResults.violations).toEqual([])
+
+    await page.getByRole('button', { name: /switch to dark mode/i }).click()
+    await page.waitForTimeout(150)
+
+    const homeDarkResults = await new AxeBuilder({ page }).analyze()
+    expect(homeDarkResults.violations).toEqual([])
+
+    await page.goto(`/projects/${projects[0]?.slug ?? 'jab-leather'}`)
+    await page.waitForTimeout(200)
+
+    const detailResults = await new AxeBuilder({ page }).analyze()
+    expect(detailResults.violations).toEqual([])
+  })
+})

@@ -1,38 +1,15 @@
 import type { Project } from '../types'
-// TODO(owner): add live URLs + real screenshots in public/images/projects/<slug>/
+
+// All project preview and gallery image URLs live here.
+// TODO(owner): add live deployment URLs where available and replace SME ERP / AuthentixAI
+// Unsplash placeholder images with real project screenshots when ready.
 export const projects: Project[] = [
   {
-    slug: 'jab-leather',
-    title: 'JAB LEATHER — E-commerce Platform',
+    slug: 'codecraft-academy',
+    title: 'CodeCraft Academy: Bootcamp LMS',
     status: 'completed',
     tagline:
-      'Full-stack store with a Shopify-style admin suite, secure payments and RLS-protected data.',
-    period: 'Apr 2025 – Present',
-    type: 'Client project',
-    stack: [
-      'React.js',
-      'Vite',
-      'Tailwind CSS',
-      'Node.js',
-      'Express.js',
-      'Supabase',
-      'PostgreSQL',
-      'Vitest',
-      'Playwright',
-    ],
-    highlights: [
-      '14-category catalog, product variants (size, color), cart, wishlist, checkout, USD/PKR currency engine',
-      'Admin suite: KPI dashboard, bulk actions, 8-section product editor with SEO preview, order management',
-      'Supabase Auth, admin-only RBAC, PostgreSQL Row-Level Security policies',
-      'Provider-agnostic payment layer, server-side price validation, HMAC webhook verification',
-    ],
-    links: { github: 'https://github.com/Arham38/JABLEATHER' },
-  },
-  {
-    slug: 'codecraft-academy',
-    title: 'CodeCraft Academy — Bootcamp LMS',
-    status: 'completed',
-    tagline: 'Cohort-based learning management system for live bootcamps.',
+      'Cohort-based LMS for live bootcamps: course catalog, enrollment approval, PKR payment verification ledger, attendance, quizzes, assignments and gradebook. Includes JWT auth, RBAC, anti-cheat quizzes and presigned-URL cloud uploads.',
     period: 'Oct 2026',
     type: 'Personal project',
     stack: [
@@ -53,13 +30,131 @@ export const projects: Project[] = [
       'Presigned-URL cloud storage for uploads; Jest, Supertest and Playwright E2E tests',
     ],
     links: { github: 'https://github.com/Arham38/LMS' },
+    cover:
+      'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/01_hero_landing.png',
+    coverAlt:
+      'CodeCraft Academy landing page showcasing active bootcamp cohort and tuition details',
+    gallery: [
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/01_hero_landing.png',
+        alt: 'CodeCraft Academy landing page and active cohort hero',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/02_course_catalog.png',
+        alt: 'CodeCraft Academy multi-track course catalog with batch numbers and PKR tuition',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/03_course_detail.png',
+        alt: 'CodeCraft Academy course detail syllabus broken down by weeks and outcomes',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/04_admin_dashboard.png',
+        alt: 'CodeCraft Academy executive admin dashboard tracking students, enrollments, and PKR revenue',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/05_admin_courses.png',
+        alt: 'CodeCraft Academy admin course and cohort manager',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/06_admin_ledger.png',
+        alt: 'CodeCraft Academy PKR payment verification ledger',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/07_admin_sessions.png',
+        alt: 'CodeCraft Academy live lecture scheduling and join window access control',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/08_student_dashboard.png',
+        alt: 'CodeCraft Academy student portal workspace',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/09_student_grades.png',
+        alt: 'CodeCraft Academy student gradebook and performance metrics',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/LMS/main/docs/screenshots/10_design_system_styleguide.png',
+        alt: 'CodeCraft Academy custom design system styleguide',
+      },
+    ],
+  },
+  {
+    slug: 'jab-leather',
+    title: 'JAB LEATHER E-commerce',
+    status: 'completed',
+    tagline:
+      'Full-stack e-commerce platform with admin suite, USD/PKR currency engine, Supabase Auth, RLS and secure payment layer.',
+    period: 'Apr 2025 - Present',
+    type: 'Client project',
+    stack: [
+      'React.js',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'Supabase',
+      'Vitest',
+      'Playwright',
+    ],
+    highlights: [
+      '14-category catalog, product variants (size, color), cart, wishlist, checkout, USD/PKR currency engine',
+      'Admin suite: KPI dashboard, bulk actions, 8-section product editor with SEO preview, order management',
+      'Supabase Auth, admin-only RBAC, PostgreSQL Row-Level Security policies',
+      'Provider-agnostic payment layer, server-side price validation, HMAC webhook verification',
+    ],
+    links: { github: 'https://github.com/Arham38/JABLEATHER' },
+    cover:
+      'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/01-storefront-home.png',
+    coverAlt: 'JAB LEATHER storefront homepage with editorial hero and currency switcher',
+    gallery: [
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/01-storefront-home.png',
+        alt: 'JAB LEATHER storefront homepage hero and atelier identity',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/02-mega-menu.png',
+        alt: 'JAB LEATHER 14-category dynamic mega menu navigation',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/03-shop-catalog.png',
+        alt: 'JAB LEATHER catalog browse with instant filtering and sorting',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/04-product-detail.png',
+        alt: 'JAB LEATHER product detail page with gallery, size selection, and color swatches',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/05-admin-dashboard.png',
+        alt: 'JAB LEATHER executive operations admin dashboard',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/06-admin-products.png',
+        alt: 'JAB LEATHER admin product catalog management table',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/07-admin-product-editor.png',
+        alt: 'JAB LEATHER 8-section product editor overview',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/07b-admin-variants-seo.png',
+        alt: 'JAB LEATHER variant matrix and Google SERP snippet preview',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/08-admin-categories.png',
+        alt: 'JAB LEATHER dynamic category and taxonomy management',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/JABLEATHER/main/docs/screenshots/09-mobile-storefront.png',
+        alt: 'JAB LEATHER responsive mobile shopper storefront',
+      },
+    ],
   },
   {
     slug: 'sme-erp',
     title: 'SME ERP System',
     status: 'completed',
-    tagline: 'Modular ERP web application covering core business operations.',
-    period: 'Jan 2024 – Apr 2024',
+    tagline:
+      'Modular ERP web app with 8 business modules (Inventory, Sales, Finance), 40+ RESTful APIs with full CRUD and RBAC.',
+    period: 'Jan 2024 - Apr 2024',
     type: 'Academic project',
     stack: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Mongoose', 'bcrypt', 'Postman'],
     highlights: [
@@ -68,20 +163,200 @@ export const projects: Project[] = [
       'Mongoose models with schema validation and bcrypt password hashing; endpoints tested in Postman',
     ],
     links: {},
+    // TODO(owner): replace placeholder Unsplash URL with real SME ERP screenshot
+    cover: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80',
+    coverAlt: 'SME ERP System analytics dashboard placeholder preview',
   },
   {
     slug: 'authentixai',
-    title: 'AuthentixAI — Deepfake Analyzer',
+    title: 'AuthentixAI: Deepfake Analyzer',
     status: 'in-progress',
-    tagline:
-      'Free web platform to detect deepfakes in images, video and audio. Final-year project, team of 3.',
-    period: 'Oct 2026 – Present',
+    tagline: 'Web platform to detect deepfakes in images, video and audio. In progress.',
+    period: 'Oct 2026 - Present (Final Year Project, Team of 3)',
     type: 'Final-year project',
-    stack: ['Next.js', 'FastAPI', 'MongoDB', 'PyTorch', 'Hugging Face Transformers'],
+    stack: ['Next.js', 'FastAPI', 'MongoDB', 'PyTorch', 'Hugging Face'],
     highlights: [
       'Status: in progress — stack and AI pipeline are planned',
       'Planned: Vision Transformer / CLIP for image and video; Wav2Vec2 / HuBERT for Urdu audio; Grad-CAM explainability',
     ],
     links: {},
+    // TODO(owner): replace placeholder Unsplash URL with real AuthentixAI screenshot when available
+    cover: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80',
+    coverAlt: 'AuthentixAI Deepfake Analyzer AI concept placeholder preview',
+  },
+  {
+    slug: 'sliceflow-ai',
+    title: 'SliceFlow AI: Pizza Voice Agent & KDS',
+    status: 'in-progress',
+    tagline:
+      'Multi-tenant restaurant voice ordering and kitchen operations platform pairing an autonomous Vapi.ai phone agent with a real-time Socket.IO Kitchen Display System (KDS), call audit transcripts, integer VAT/pricing, and EU allergen management. In progress.',
+    period: '2026 - Present (Solo)',
+    type: 'Personal project',
+    stack: [
+      'React 19',
+      'Vite',
+      'Node.js',
+      'Express 5',
+      'MongoDB',
+      'Socket.IO',
+      'Vapi.ai',
+      'Playwright',
+    ],
+    highlights: [
+      'Autonomous Vapi.ai voice ordering with dynamic multi-language tenant prompts, tool webhooks (getRestaurantInfo, getMenu, calculateOrder, createOrder), and idempotent call transcript/cost audit logs',
+      'Real-time 4-stage Kanban Kitchen Display System (KDS) over tenant-scoped Socket.IO rooms with urgency timers, audio chime alerts, and light/dark themes',
+      'European pricing & compliance: integer cents/pence storage, inclusive/exclusive VAT calculation, 14 official EU allergens, multilingual menu translations, and reusable modifier groups',
+      'Multi-tenant JWT + RBAC isolation (superadmin, admin, staff), E.164 phone validation (libphonenumber-js), and IANA timezone opening-hour evaluation',
+      'Automated backend unit/API integration tests (node --test), Socket.IO room isolation tests, and Playwright E2E coverage',
+    ],
+    // TODO(owner): repo https://github.com/Arham38/pizza-voice-agent is currently private; add github link if made public
+    links: {},
+    cover: '/images/projects/sliceflow-ai/02-order-board-light.png',
+    coverAlt: 'SliceFlow AI real-time Kitchen Display System orders board in light mode',
+    gallery: [
+      {
+        src: '/images/projects/sliceflow-ai/02-order-board-light.png',
+        alt: 'SliceFlow AI real-time Kanban Kitchen Display System orders board (light theme)',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/03-order-board-dark.png',
+        alt: 'SliceFlow AI real-time Kanban Kitchen Display System orders board (dark theme)',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/06-call-history.png',
+        alt: 'SliceFlow AI call history view tracking incoming AI telephony sessions and linked orders',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/07-transcript-drawer.png',
+        alt: 'SliceFlow AI call transcript and summary drawer showing AI phone ordering conversation',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/04-menu-management.png',
+        alt: 'SliceFlow AI menu and modifier management with category filters and stock toggles',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/05-menu-modal.png',
+        alt: 'SliceFlow AI menu item editor modal with EU allergen checkboxes and translations',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/01-login.png',
+        alt: 'SliceFlow AI Kitchen Hub authentication screen',
+      },
+    ],
+  },
+  {
+    slug: 'proshop-mern',
+    title: 'ProShop eCommerce Platform',
+    status: 'completed',
+    tagline:
+      'Full-featured MERN eCommerce platform with shopping cart, product reviews, top-products carousel, search/pagination, JWT auth, admin catalog/order dashboard, and multi-step checkout (COD, JazzCash, EasyPaisa, Raast, Card).',
+    period: 'Oct 2026',
+    type: 'Personal project',
+    stack: [
+      'React',
+      'Redux',
+      'React Bootstrap',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+    ],
+    highlights: [
+      'Shopping cart with persistent storage, product star ratings & reviews, top-products carousel, and keyword search with pagination',
+      'Multi-step checkout workflow supporting Cash on Delivery (COD), JazzCash, EasyPaisa, Bank Transfer / Raast, and Card payment',
+      'JWT authentication with bcrypt password hashing, user profile updates, and past order history',
+      'Admin dashboard to create/update/delete catalog products, manage user privileges, and mark customer orders as delivered',
+      'Multer image uploads and database seeder scripts for sample products and user accounts',
+    ],
+    // TODO(owner): repo homepage https://proshop-mern-rho.vercel.app currently returns 404; add live URL once redeployed
+    links: { github: 'https://github.com/Arham38/proshop_Mern' },
+    cover:
+      'https://raw.githubusercontent.com/Arham38/proshop_Mern/main/uploads/Screen%20Shot%202020-09-29%20at%205.50.52%20PM.png',
+    coverAlt: 'ProShop eCommerce Platform storefront homepage and product catalog',
+    gallery: [
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/proshop_Mern/main/uploads/Screen%20Shot%202020-09-29%20at%205.50.52%20PM.png',
+        alt: 'ProShop eCommerce Platform storefront homepage and product catalog',
+      },
+    ],
+  },
+  {
+    slug: 'flight-booking-app',
+    title: 'Flight Ticket Booking App',
+    status: 'completed',
+    tagline:
+      'Responsive flight-booking client built with React and Vite where travelers search routes and dates, compare flights, book seats, and manage bookings alongside admin flight and user management workflows.',
+    period: 'Oct 2026',
+    type: 'Personal project',
+    stack: [
+      'React 18',
+      'Vite',
+      'React Router',
+      'Axios',
+      'Formik',
+      'Yup',
+      'Material UI',
+      'Google Maps',
+    ],
+    highlights: [
+      'Flight search by route and travel dates, flight browsing, seat booking, and booking management',
+      'Account registration, sign-in, profile management, and forgot/reset password flows with Formik & Yup validation',
+      'Admin workflows to create and edit flights and manage user records',
+      'Interactive map integration (@react-google-maps/api and Leaflet) plus responsive destination cards',
+      'Lazy-loaded React Router routes and optimized WebP/video assets',
+    ],
+    links: { github: 'https://github.com/Arham38/Flight-Ticket-Booking-App' },
+    cover: '/images/projects/flight-booking/cover.jpg',
+    coverAlt: 'Flight Ticket Booking App minimalist route search and seat selection preview',
+    gallery: [
+      {
+        src: '/images/projects/flight-booking/cover.jpg',
+        alt: 'Flight Ticket Booking App minimalist route search and seat selection preview',
+      },
+    ],
+  },
+  {
+    slug: 'shophub-ecommerce',
+    title: 'ShopHub: MERN E-Commerce Store',
+    status: 'completed',
+    tagline:
+      'Full-stack MERN storefront with product browsing, category/brand/price filtering, favorites, shopping cart, checkout, and an admin dashboard for managing products, categories, users, and orders.',
+    period: 'Oct 2026',
+    type: 'Personal project',
+    stack: [
+      'React',
+      'Vite',
+      'Redux Toolkit',
+      'Tailwind CSS',
+      'Flowbite',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+    ],
+    highlights: [
+      'Product catalog browsing, keyword search, and filtering by category, brand, and price',
+      'Favorites list, shopping cart, checkout flow, order history, and PayPal configuration support',
+      'JWT authentication with bcrypt password hashing and HTTP-only cookies',
+      'Admin dashboard for managing products, categories, customers, orders, and image uploads',
+    ],
+    links: { github: 'https://github.com/Arham38/MERN-ECommernce-Store' },
+    cover:
+      'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/home.png',
+    coverAlt: 'ShopHub MERN E-Commerce Store home page',
+    gallery: [
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/home.png',
+        alt: 'ShopHub home page and featured products',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/shop.png',
+        alt: 'ShopHub shop page with category, brand, and price filters',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/product-details.png',
+        alt: 'ShopHub product details page',
+      },
+    ],
   },
 ]
