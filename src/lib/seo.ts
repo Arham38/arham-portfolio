@@ -19,7 +19,7 @@ export function getPersonJsonLd() {
     name: profile.name,
     jobTitle: profile.titles[0],
     url: `${SITE_URL}/`,
-    sameAs: [profile.github, profile.linkedin],
+    sameAs: [profile.github, profile.linkedin, profile.instagram],
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: profile.education.school,

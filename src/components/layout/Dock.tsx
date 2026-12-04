@@ -8,13 +8,14 @@ import {
   type MotionValue,
 } from 'framer-motion'
 import { FolderCode, Github, Home, Linkedin, Mail, Moon, Sun } from 'lucide-react'
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { profile } from '@/data/profile'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/cn'
 
-const BASE_SIZE = 40
-const MAX_SIZE = 54
+const BASE_SIZE = 38
+const MAX_SIZE = 52
 const DISTANCE = 110
 
 interface DockIconShellProps {
@@ -61,7 +62,7 @@ function DockIconShell({ mouseX, label, children }: DockIconShellProps) {
 }
 
 function DockDivider() {
-  return <div aria-hidden="true" className="mx-1 h-6 w-px shrink-0 bg-border" />
+  return <div aria-hidden="true" className="mx-0.5 h-6 w-px shrink-0 bg-border sm:mx-1" />
 }
 
 const iconButtonClass =
@@ -108,7 +109,7 @@ export function Dock() {
         onMouseMove={(event) => mouseX.set(event.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
         className={cn(
-          'pointer-events-auto flex h-14 items-end gap-1 rounded-full border border-border/90 bg-bg/80 px-2.5 pb-[7px] shadow-lg backdrop-blur-md',
+          'pointer-events-auto flex h-[52px] items-end gap-0.5 rounded-full border border-border/90 bg-bg/80 px-2 pb-[7px] shadow-lg backdrop-blur-md sm:h-14 sm:gap-1 sm:px-2.5',
         )}
       >
         <DockIconShell mouseX={mouseX} label="Home">
@@ -151,6 +152,30 @@ export function Dock() {
             className={iconButtonClass}
           >
             <Linkedin size={18} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        </DockIconShell>
+
+        <DockIconShell mouseX={mouseX} label="WhatsApp">
+          <a
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className={iconButtonClass}
+          >
+            <FaWhatsapp size={17} aria-hidden="true" />
+          </a>
+        </DockIconShell>
+
+        <DockIconShell mouseX={mouseX} label="Instagram">
+          <a
+            href={profile.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            className={iconButtonClass}
+          >
+            <FaInstagram size={17} aria-hidden="true" />
           </a>
         </DockIconShell>
 

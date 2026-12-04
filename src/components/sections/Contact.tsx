@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, Github, Mail, Phone } from 'lucide-react'
+import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { BlurFade, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
 
@@ -80,14 +81,32 @@ export function Contact() {
               <p className="mx-auto max-w-[520px] text-sm leading-relaxed text-muted sm:text-base">
                 Want to chat? Just shoot me a message on{' '}
                 <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={blueLinkClass}
+                >
+                  WhatsApp
+                </a>
+                ,{' '}
+                <a
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={blueLinkClass}
                 >
                   LinkedIn
-                </a>{' '}
-                or{' '}
+                </a>
+                ,{' '}
+                <a
+                  href={profile.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={blueLinkClass}
+                >
+                  Instagram
+                </a>
+                , or{' '}
                 <a href={`mailto:${profile.email}`} className={blueLinkClass}>
                   email
                 </a>{' '}
@@ -114,6 +133,16 @@ export function Contact() {
                 </a>
 
                 <a
+                  href={profile.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <FaInstagram size={14} aria-hidden="true" />
+                  <span>@muhammad_arham_bhatti</span>
+                </a>
+
+                <a
                   href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
                   className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
@@ -123,11 +152,21 @@ export function Contact() {
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <FaWhatsapp size={14} aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-text shadow-sm transition-colors hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   {copied ? (
                     <Check size={13} strokeWidth={2} aria-hidden="true" />

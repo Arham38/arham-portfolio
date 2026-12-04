@@ -127,9 +127,18 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     await expect(page.getByRole('heading', { level: 1, name: /page not found/i })).toBeVisible()
   })
 
-  test('does not expose resume links on the page', async ({ page }) => {
+  test('does not expose resume links or footer tech tagline and includes WhatsApp and Instagram', async ({
+    page,
+  }) => {
     await page.goto('/')
     await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)
+    await expect(page.getByText(/Built with React, Vite & Tailwind/i)).toHaveCount(0)
+
+    const whatsappLink = page.locator('#contact').getByRole('link', { name: /Chat on WhatsApp/i })
+    await expect(whatsappLink).toHaveAttribute('href', 'https://wa.me/923459725016')
+
+    const instagramLink = page.locator('#contact').getByRole('link', { name: /@muhammad_arham_bhatti/i })
+    await expect(instagramLink).toHaveAttribute('href', profile.instagram)
   })
 
   test('passes axe-core accessibility checks on home and case study', async ({ page }) => {
