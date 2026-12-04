@@ -281,4 +281,39 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'flight-booking-app',
+    title: 'Flight Ticket Booking App',
+    status: 'completed',
+    tagline:
+      'Responsive flight-booking client built with React and Vite where travelers search routes and dates, compare flights, book seats, and manage bookings alongside admin flight and user management workflows.',
+    period: 'Oct 2026',
+    type: 'Personal project',
+    stack: [
+      'React 18',
+      'Vite',
+      'React Router',
+      'Axios',
+      'Formik',
+      'Yup',
+      'Material UI',
+      'Google Maps',
+    ],
+    highlights: [
+      'Flight search by route and travel dates, flight browsing, seat booking, and booking management',
+      'Account registration, sign-in, profile management, and forgot/reset password flows with Formik & Yup validation',
+      'Admin workflows to create and edit flights and manage user records',
+      'Interactive map integration (@react-google-maps/api and Leaflet) plus responsive destination cards',
+      'Lazy-loaded React Router routes and optimized WebP/video assets',
+    ],
+    links: { github: 'https://github.com/Arham38/Flight-Ticket-Booking-App' },
+    cover: '/images/projects/flight-booking/cover.jpg',
+    coverAlt: 'Flight Ticket Booking App minimalist route search and seat selection preview',
+    gallery: [
+      {
+        src: '/images/projects/flight-booking/cover.jpg',
+        alt: 'Flight Ticket Booking App minimalist route search and seat selection preview',
+      },
+    ],
+  },
 ]
