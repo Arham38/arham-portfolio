@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap.xml">
   <url>
-    <loc>https://arham-portfolio.vercel.app/</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/jab-leather</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/codecraft-academy</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/codecraft-academy</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/jab-leather</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/sme-erp</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/sme-erp</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/authentixai</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/authentixai</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/sliceflow-ai</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/sliceflow-ai</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/proshop-mern</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/proshop-mern</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/flight-booking-app</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/flight-booking-app</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arham-portfolio.vercel.app/projects/shophub-ecommerce</loc>
+    <loc>https://arham-portfolio-five-kappa.vercel.app/projects/shophub-ecommerce</loc>
     <priority>0.8</priority>
   </url>
 </urlset>

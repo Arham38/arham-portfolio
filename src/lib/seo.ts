@@ -1,7 +1,10 @@
 import { profile } from '@/data/profile'
 
 const rawSiteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim()
-export const SITE_URL = (rawSiteUrl || 'https://arham-portfolio.vercel.app').replace(/\/+$/, '')
+export const SITE_URL = (rawSiteUrl || 'https://arham-portfolio-five-kappa.vercel.app').replace(
+  /\/+$/,
+  '',
+)
 export const OG_IMAGE_URL = `${SITE_URL}/images/og/og.png`
 
 export function buildCanonicalUrl(pathname: string): string {
