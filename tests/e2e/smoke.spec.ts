@@ -29,7 +29,7 @@ test.describe('Portfolio smoke & accessibility suite', () => {
       'Work Experience',
       'Skills',
       'Check out my latest work',
-      'Contact',
+      'Get in Touch',
     ])
 
     const hasOverflow = await page.evaluate(
@@ -95,6 +95,7 @@ test.describe('Portfolio smoke & accessibility suite', () => {
 
       await expect(page).toHaveURL(new RegExp(`/projects/${project.slug}$`))
       await expect(page.getByRole('heading', { level: 1, name: project.title })).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Dock navigation' })).toBeVisible()
 
       if (project.status === 'in-progress') {
         await expect(page.getByText('In progress', { exact: true }).first()).toBeVisible()

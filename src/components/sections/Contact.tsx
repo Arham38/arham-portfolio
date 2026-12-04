@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, Download, ExternalLink, Github, Linkedin, Mail } from 'lucide-react'
-import { BlurFade, Button, Card, Container } from '@/components/ui'
+import { Check, Copy, Download, Github, Mail, Phone } from 'lucide-react'
+import { BlurFade, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
+
+const blueLinkClass =
+  'font-medium text-blue-600 underline decoration-blue-600/60 underline-offset-4 transition-colors hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:text-blue-400 dark:decoration-blue-400/60 dark:hover:text-blue-300'
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
@@ -52,84 +55,99 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-8 pb-16 sm:py-10 sm:pb-20"
+      className="pb-20 pt-10 sm:pb-24 sm:pt-12"
     >
-      <Container className="space-y-4">
+      <Container>
         <BlurFade delay={0.04}>
-          <h2
-            id="contact-heading"
-            className="text-xl font-bold tracking-tight text-text sm:text-2xl"
-          >
-            Contact
-          </h2>
-        </BlurFade>
+          <div className="relative rounded-2xl border border-border bg-bg px-6 pb-10 pt-12 text-center shadow-sm sm:px-10 sm:pb-12 sm:pt-14 dark:bg-surface">
+            <div
+              aria-hidden="true"
+              className="dot-grid-fade pointer-events-none absolute inset-x-0 top-0 h-28 rounded-t-2xl"
+            />
 
-        <BlurFade delay={0.1}>
-          <Card className="space-y-4 p-5 sm:p-6">
-            <p className="text-sm leading-relaxed text-muted sm:text-base">
-              Currently available for Full Stack and MERN Stack Developer internships—reach out
-              directly by email or connect below.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Button as="a" href={`mailto:${profile.email}`} variant="primary" size="sm">
-                <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>{profile.email}</span>
-              </Button>
-
-              <Button
-                type="button"
-                onClick={handleCopyEmail}
-                variant="secondary"
-                size="sm"
-                aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-              >
-                {copied ? (
-                  <Check size={15} strokeWidth={1.75} aria-hidden="true" />
-                ) : (
-                  <Copy size={15} strokeWidth={1.75} aria-hidden="true" />
-                )}
-                <span>{copied ? 'Copied' : 'Copy email'}</span>
-              </Button>
-
-              <Button
-                as="a"
-                href={profile.resumeUrl}
-                download="Muhammad_Arham.pdf"
-                variant="secondary"
-                size="sm"
-              >
-                <Download size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>Resume</span>
-              </Button>
-
-              <Button
-                as="a"
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                size="sm"
-              >
-                <Github size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>GitHub</span>
-                <ExternalLink size={12} strokeWidth={1.75} aria-hidden="true" />
-              </Button>
-
-              <Button
-                as="a"
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                size="sm"
-              >
-                <Linkedin size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span>LinkedIn</span>
-                <ExternalLink size={12} strokeWidth={1.75} aria-hidden="true" />
-              </Button>
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-lg bg-accent px-3.5 py-1 text-xs font-medium text-accent-fg shadow-sm">
+              Contact
             </div>
-          </Card>
+
+            <div className="relative space-y-3">
+              <h2
+                id="contact-heading"
+                className="text-3xl font-bold tracking-tighter text-text sm:text-5xl"
+              >
+                Get in Touch
+              </h2>
+
+              <p className="mx-auto max-w-[520px] text-sm leading-relaxed text-muted sm:text-base">
+                Want to chat? Just shoot me a message on{' '}
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={blueLinkClass}
+                >
+                  LinkedIn
+                </a>{' '}
+                or{' '}
+                <a href={`mailto:${profile.email}`} className={blueLinkClass}>
+                  email
+                </a>{' '}
+                and I&apos;ll respond whenever I can.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-3 text-xs text-muted sm:text-sm">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Mail size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{profile.email}</span>
+                </a>
+
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Github size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{profile.github.replace('https://', '')}</span>
+                </a>
+
+                <a
+                  href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
+                  className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Phone size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{profile.phone}</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+                <a
+                  href={profile.resumeUrl}
+                  download="Muhammad_Arham.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Download size={13} strokeWidth={2} aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-3.5 py-1.5 text-xs font-medium text-text shadow-sm transition-colors hover:border-muted/50 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:bg-bg"
+                >
+                  {copied ? (
+                    <Check size={13} strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <Copy size={13} strokeWidth={1.75} aria-hidden="true" />
+                  )}
+                  <span>{copied ? 'Copied' : 'Copy email'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </BlurFade>
 
         <div

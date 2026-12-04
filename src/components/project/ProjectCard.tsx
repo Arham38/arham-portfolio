@@ -48,33 +48,31 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
 
         {(project.links.live || project.links.github) && (
-          <div className="relative z-10 flex items-center gap-1.5">
-            <div className="absolute right-3 top-3 flex items-center gap-1.5">
-              {project.links.live && (
-                <a
-                  href={project.links.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} website`}
-                  className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                >
-                  <Globe size={11} strokeWidth={2} aria-hidden="true" />
-                  <span>Website</span>
-                </a>
-              )}
-              {project.links.github && (
-                <a
-                  href={project.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} source code on GitHub`}
-                  className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                >
-                  <Github size={11} strokeWidth={2} aria-hidden="true" />
-                  <span>Source</span>
-                </a>
-              )}
-            </div>
+          <div className="absolute right-3 top-3 z-10 flex items-center gap-1.5">
+            {project.links.live && (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} website`}
+                className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                <Globe size={11} strokeWidth={2} aria-hidden="true" />
+                <span>Website</span>
+              </a>
+            )}
+            {project.links.github && (
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code on GitHub`}
+                className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                <Github size={11} strokeWidth={2} aria-hidden="true" />
+                <span>Source</span>
+              </a>
+            )}
           </div>
         )}
       </div>
