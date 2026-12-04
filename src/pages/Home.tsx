@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { About, Hero } from '@/components/sections'
 import { Badge, Button, Card, Container, SectionHeading, Tag } from '@/components/ui'
 import { experience } from '@/data/experience'
 import { profile } from '@/data/profile'
@@ -8,39 +8,8 @@ import { skills } from '@/data/skills'
 export function Home() {
   return (
     <>
-      <section className="py-16 md:py-24">
-        <Container>
-          <Badge dot>{profile.availability}</Badge>
-          <h1 className="mt-5 text-4xl font-semibold tracking-[-0.02em] text-text sm:text-[56px] sm:leading-[60px]">
-            {profile.name}
-          </h1>
-          <p className="mt-4 max-w-prose text-base leading-7 text-muted">{profile.summary}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button as="a" href="#projects" variant="primary">
-              <span>Projects</span>
-              <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-            </Button>
-            <Button as="a" href={profile.resumeUrl} download variant="secondary">
-              Resume
-            </Button>
-          </div>
-        </Container>
-      </section>
-
-      <section
-        id="about"
-        aria-labelledby="about-heading"
-        className="border-t border-border py-16 md:py-24"
-      >
-        <Container>
-          <SectionHeading
-            id="about-heading"
-            eyebrow="About"
-            title={profile.education.school}
-            description={`${profile.education.degree} · ${profile.education.period}`}
-          />
-        </Container>
-      </section>
+      <Hero />
+      <About />
 
       <section
         id="projects"
