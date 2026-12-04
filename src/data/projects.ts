@@ -316,4 +316,47 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'shophub-ecommerce',
+    title: 'ShopHub: MERN E-Commerce Store',
+    status: 'completed',
+    tagline:
+      'Full-stack MERN storefront with product browsing, category/brand/price filtering, favorites, shopping cart, checkout, and an admin dashboard for managing products, categories, users, and orders.',
+    period: 'Oct 2026',
+    type: 'Personal project',
+    stack: [
+      'React',
+      'Vite',
+      'Redux Toolkit',
+      'Tailwind CSS',
+      'Flowbite',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+    ],
+    highlights: [
+      'Product catalog browsing, keyword search, and filtering by category, brand, and price',
+      'Favorites list, shopping cart, checkout flow, order history, and PayPal configuration support',
+      'JWT authentication with bcrypt password hashing and HTTP-only cookies',
+      'Admin dashboard for managing products, categories, customers, orders, and image uploads',
+    ],
+    links: { github: 'https://github.com/Arham38/MERN-ECommernce-Store' },
+    cover:
+      'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/home.png',
+    coverAlt: 'ShopHub MERN E-Commerce Store home page',
+    gallery: [
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/home.png',
+        alt: 'ShopHub home page and featured products',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/shop.png',
+        alt: 'ShopHub shop page with category, brand, and price filters',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/product-details.png',
+        alt: 'ShopHub product details page',
+      },
+    ],
+  },
 ]
