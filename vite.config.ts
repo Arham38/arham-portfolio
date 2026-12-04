@@ -40,9 +40,6 @@ function preloadPrimaryFont(): Plugin {
 
 export default defineConfig({
   plugins: [react(), preloadPrimaryFont()],
-  ssr: {
-    noExternal: ['react-helmet-async'],
-  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),

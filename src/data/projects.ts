@@ -215,35 +215,35 @@ export const projects: Project[] = [
     ],
     // TODO(owner): repo https://github.com/Arham38/pizza-voice-agent is currently private; add github link if made public
     links: {},
-    cover: '/images/projects/sliceflow-ai/02-order-board-light.webp',
+    cover: '/images/projects/sliceflow-ai/02-order-board-light.png',
     coverAlt: 'SliceFlow AI real-time Kitchen Display System orders board in light mode',
     gallery: [
       {
-        src: '/images/projects/sliceflow-ai/02-order-board-light.webp',
+        src: '/images/projects/sliceflow-ai/02-order-board-light.png',
         alt: 'SliceFlow AI real-time Kanban Kitchen Display System orders board (light theme)',
       },
       {
-        src: '/images/projects/sliceflow-ai/03-order-board-dark.webp',
+        src: '/images/projects/sliceflow-ai/03-order-board-dark.png',
         alt: 'SliceFlow AI real-time Kanban Kitchen Display System orders board (dark theme)',
       },
       {
-        src: '/images/projects/sliceflow-ai/06-call-history.webp',
+        src: '/images/projects/sliceflow-ai/06-call-history.png',
         alt: 'SliceFlow AI call history view tracking incoming AI telephony sessions and linked orders',
       },
       {
-        src: '/images/projects/sliceflow-ai/07-transcript-drawer.webp',
+        src: '/images/projects/sliceflow-ai/07-transcript-drawer.png',
         alt: 'SliceFlow AI call transcript and summary drawer showing AI phone ordering conversation',
       },
       {
-        src: '/images/projects/sliceflow-ai/04-menu-management.webp',
+        src: '/images/projects/sliceflow-ai/04-menu-management.png',
         alt: 'SliceFlow AI menu and modifier management with category filters and stock toggles',
       },
       {
-        src: '/images/projects/sliceflow-ai/05-menu-modal.webp',
+        src: '/images/projects/sliceflow-ai/05-menu-modal.png',
         alt: 'SliceFlow AI menu item editor modal with EU allergen checkboxes and translations',
       },
       {
-        src: '/images/projects/sliceflow-ai/01-login.webp',
+        src: '/images/projects/sliceflow-ai/01-login.png',
         alt: 'SliceFlow AI Kitchen Hub authentication screen',
       },
     ],
@@ -311,11 +311,11 @@ export const projects: Project[] = [
       'Lazy-loaded React Router routes and optimized WebP/video assets',
     ],
     links: { github: 'https://github.com/Arham38/Flight-Ticket-Booking-App' },
-    cover: '/images/projects/flight-booking/cover.webp',
+    cover: '/images/projects/flight-booking/cover.jpg',
     coverAlt: 'Flight Ticket Booking App minimalist route search and seat selection preview',
     gallery: [
       {
-        src: '/images/projects/flight-booking/cover.webp',
+        src: '/images/projects/flight-booking/cover.jpg',
         alt: 'Flight Ticket Booking App minimalist route search and seat selection preview',
       },
     ],
