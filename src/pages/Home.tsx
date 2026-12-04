@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { About, Experience, Hero, Projects, Skills } from '@/components/sections'
-import { Container, SectionHeading } from '@/components/ui'
+import { About, Contact, Experience, Hero, Projects, Skills } from '@/components/sections'
 import { profile } from '@/data/profile'
 
 export function Home() {
@@ -16,21 +15,7 @@ export function Home() {
       <Projects />
       <Experience />
       <Skills />
-
-      <section
-        id="contact"
-        aria-labelledby="contact-heading"
-        className="border-t border-border py-16 md:py-24"
-      >
-        <Container>
-          <SectionHeading
-            id="contact-heading"
-            eyebrow="Contact"
-            title={profile.email}
-            description={profile.availability}
-          />
-        </Container>
-      </section>
+      <Contact />
     </>
   )
 }
