@@ -66,6 +66,17 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     await expect(html).toHaveAttribute('data-theme', 'dark')
   })
 
+  test('work experience item expands on click to reveal bullets', async ({ page }) => {
+    await page.goto('/')
+
+    const toggle = page.locator('#experience').getByRole('button', { name: /JAB LEATHER/i })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.locator('#experience').getByText(/14-category catalog/i)).toBeVisible()
+  })
+
   test('each project card opens its case-study page and renders expected details', async ({
     page,
   }) => {
