@@ -1,7 +1,7 @@
+export { Dock } from './Dock'
 export { Footer } from './Footer'
 export { Layout } from './Layout'
 export type { LayoutProps } from './Layout'
-export { Navbar } from './Navbar'
 export { Seo } from './Seo'
 export type { SeoProps } from './Seo'
 export { SkipToContent } from './SkipToContent'

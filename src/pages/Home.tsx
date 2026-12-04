@@ -1,5 +1,13 @@
 import { Seo } from '@/components/layout'
-import { About, Contact, Experience, Hero, Projects, Skills } from '@/components/sections'
+import {
+  About,
+  Contact,
+  Education,
+  Experience,
+  Hero,
+  Projects,
+  Skills,
+} from '@/components/sections'
 import { profile } from '@/data/profile'
 import { getPersonJsonLd } from '@/lib/seo'
 
@@ -15,9 +23,10 @@ export function Home() {
 
       <Hero />
       <About />
-      <Projects />
+      <Education />
       <Experience />
       <Skills />
+      <Projects />
       <Contact />
     </>
   )
