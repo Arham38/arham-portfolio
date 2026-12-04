@@ -1,4 +1,5 @@
 import type { SkillGroup } from '../types'
+
 export const skills: SkillGroup[] = [
   {
     group: 'Languages',
@@ -53,3 +54,28 @@ export const skills: SkillGroup[] = [
   },
   { group: 'Tools & Practices', items: ['Git', 'GitHub', 'Agile/Scrum', 'SDLC', 'DSA', 'OOP'] },
 ]
+
+export const skillPillNames = [
+  'React',
+  'Next.js',
+  'TypeScript',
+  'JavaScript',
+  'Node.js',
+  'Express.js',
+  'MongoDB',
+  'PostgreSQL',
+  'Supabase',
+  'Python',
+  'Java',
+  'Tailwind CSS',
+  'Redux Toolkit',
+  'Git',
+  'GitHub',
+  'Postman',
+  'Jest',
+  'Playwright',
+  'Vite',
+  'Zod',
+] as const
+
+export type SkillPillName = (typeof skillPillNames)[number]

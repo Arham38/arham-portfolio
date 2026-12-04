@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useRef, type ReactNode } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/cn'
 
 export interface BlurFadeProps {
@@ -19,34 +19,28 @@ export function BlurFade({
   yOffset = 8,
   inView = true,
 }: BlurFadeProps) {
+  const ref = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion()
+  const isInView = useInView(ref, { once: true, amount: 0.15 })
+  const isVisible = !inView || isInView
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>
   }
 
-  const hidden = {
-    opacity: 0,
-    y: yOffset,
-    filter: 'blur(6px)',
-  }
-
-  const visible = {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-  }
-
   return (
     <motion.div
-      initial={hidden}
-      animate={!inView ? visible : undefined}
-      whileInView={inView ? visible : undefined}
-      viewport={inView ? { once: true, amount: 0.15 } : undefined}
+      ref={ref}
+      initial={{ opacity: 0, y: yOffset }}
+      animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset }}
       transition={{
         duration,
         delay,
         ease: [0.21, 0.47, 0.32, 0.98],
+      }}
+      style={{
+        filter: isVisible ? 'blur(0px)' : 'blur(6px)',
+        transition: `filter ${duration}s cubic-bezier(0.21, 0.47, 0.32, 0.98) ${delay}s`,
       }}
       className={cn(className)}
     >
