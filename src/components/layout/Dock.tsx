@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   motion,
   useMotionValue,
@@ -71,9 +71,16 @@ const iconButtonClass =
 export function Dock() {
   const mouseX = useMotionValue(Infinity)
   const { isDark, toggleTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const isHome = location.pathname === '/'
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const showDarkUI = mounted && isDark
 
   const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (isHome) {
@@ -187,14 +194,14 @@ export function Dock() {
 
         <DockDivider />
 
-        <DockIconShell mouseX={mouseX} label={isDark ? 'Light mode' : 'Dark mode'}>
+        <DockIconShell mouseX={mouseX} label={showDarkUI ? 'Light mode' : 'Dark mode'}>
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={showDarkUI ? 'Switch to light mode' : 'Switch to dark mode'}
             className={iconButtonClass}
           >
-            {isDark ? (
+            {showDarkUI ? (
               <Sun size={18} strokeWidth={1.75} aria-hidden="true" />
             ) : (
               <Moon size={18} strokeWidth={1.75} aria-hidden="true" />

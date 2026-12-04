@@ -27,6 +27,7 @@ export function ProjectDetail() {
         title={`${project.title} — ${profile.name}`}
         description={project.tagline}
         pathname={`/projects/${project.slug}`}
+        image={project.cover}
         type="article"
       />
 
