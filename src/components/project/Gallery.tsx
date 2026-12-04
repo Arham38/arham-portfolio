@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Maximize2, X } from 'lucide-react'
 
 export interface GalleryProps {
@@ -9,14 +9,22 @@ export interface GalleryProps {
 
 export function Gallery({ title, cover, images = [] }: GalleryProps) {
   const [activeImage, setActiveImage] = useState<string | null>(null)
+  const triggerRef = useRef<HTMLButtonElement | null>(null)
   const allImages = [cover, ...images].filter((src): src is string => Boolean(src))
+
+  const closeModal = () => {
+    setActiveImage(null)
+    window.requestAnimationFrame(() => {
+      triggerRef.current?.focus()
+    })
+  }
 
   useEffect(() => {
     if (!activeImage) return
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setActiveImage(null)
+        closeModal()
       }
     }
 
@@ -35,7 +43,10 @@ export function Gallery({ title, cover, images = [] }: GalleryProps) {
           <button
             key={src}
             type="button"
-            onClick={() => setActiveImage(src)}
+            onClick={(event) => {
+              triggerRef.current = event.currentTarget
+              setActiveImage(src)
+            }}
             aria-label={`Open ${title} image ${index + 1}`}
             className="group relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-surface text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg first:sm:col-span-2"
           >
@@ -63,7 +74,7 @@ export function Gallery({ title, cover, images = [] }: GalleryProps) {
           role="dialog"
           aria-modal="true"
           aria-label={`${title} image preview`}
-          onClick={() => setActiveImage(null)}
+          onClick={closeModal}
           className="fixed inset-0 z-50 flex items-center justify-center bg-bg/90 p-4 backdrop-blur-sm"
         >
           <div
@@ -72,7 +83,7 @@ export function Gallery({ title, cover, images = [] }: GalleryProps) {
           >
             <button
               type="button"
-              onClick={() => setActiveImage(null)}
+              onClick={closeModal}
               aria-label="Close image preview"
               autoFocus
               className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-text hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"

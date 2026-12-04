@@ -1,6 +1,6 @@
-import { Helmet } from 'react-helmet-async'
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
+import { Seo } from '@/components/layout'
 import { Gallery, ProjectMeta, TechStack } from '@/components/project'
 import { Button, Card, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
@@ -23,10 +23,12 @@ export function ProjectDetail() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${project.title} — ${profile.name}`}</title>
-        <meta name="description" content={project.tagline} />
-      </Helmet>
+      <Seo
+        title={`${project.title} — ${profile.name}`}
+        description={project.tagline}
+        pathname={`/projects/${project.slug}`}
+        type="article"
+      />
 
       <article className="py-16 md:py-24">
         <Container className="space-y-10">

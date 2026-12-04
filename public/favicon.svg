@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B0F14" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#1F2937" stroke-width="3" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    fill="#E5E7EB"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="-0.03em"
+  >
+    MA
+  </text>
+  <circle cx="50" cy="14" r="4" fill="#60A5FA" />
+</svg>

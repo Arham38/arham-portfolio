@@ -1,14 +1,20 @@
-import { Helmet } from 'react-helmet-async'
 import { ArrowLeft } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
+import { Seo } from '@/components/layout'
 import { Button, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
 
 export function NotFound() {
+  const { pathname } = useLocation()
+
   return (
     <>
-      <Helmet>
-        <title>{`Page not found — ${profile.name}`}</title>
-      </Helmet>
+      <Seo
+        title={`Page not found — ${profile.name}`}
+        description="The requested page could not be found."
+        pathname={pathname}
+        noindex
+      />
 
       <section className="py-16 md:py-24">
         <Container>
