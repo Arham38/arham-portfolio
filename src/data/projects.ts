@@ -244,4 +244,41 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'proshop-mern',
+    title: 'ProShop eCommerce Platform',
+    status: 'completed',
+    tagline:
+      'Full-featured MERN eCommerce platform with shopping cart, product reviews, top-products carousel, search/pagination, JWT auth, admin catalog/order dashboard, and multi-step checkout (COD, JazzCash, EasyPaisa, Raast, Card).',
+    period: 'Oct 2026',
+    type: 'Personal project',
+    stack: [
+      'React',
+      'Redux',
+      'React Bootstrap',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+    ],
+    highlights: [
+      'Shopping cart with persistent storage, product star ratings & reviews, top-products carousel, and keyword search with pagination',
+      'Multi-step checkout workflow supporting Cash on Delivery (COD), JazzCash, EasyPaisa, Bank Transfer / Raast, and Card payment',
+      'JWT authentication with bcrypt password hashing, user profile updates, and past order history',
+      'Admin dashboard to create/update/delete catalog products, manage user privileges, and mark customer orders as delivered',
+      'Multer image uploads and database seeder scripts for sample products and user accounts',
+    ],
+    // TODO(owner): repo homepage https://proshop-mern-rho.vercel.app currently returns 404; add live URL once redeployed
+    links: { github: 'https://github.com/Arham38/proshop_Mern' },
+    cover:
+      'https://raw.githubusercontent.com/Arham38/proshop_Mern/main/uploads/Screen%20Shot%202020-09-29%20at%205.50.52%20PM.png',
+    coverAlt: 'ProShop eCommerce Platform storefront homepage and product catalog',
+    gallery: [
+      {
+        src: 'https://raw.githubusercontent.com/Arham38/proshop_Mern/main/uploads/Screen%20Shot%202020-09-29%20at%205.50.52%20PM.png',
+        alt: 'ProShop eCommerce Platform storefront homepage and product catalog',
+      },
+    ],
+  },
 ]
