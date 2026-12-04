@@ -48,7 +48,7 @@ export function Skills() {
             id="skills-heading"
             eyebrow="Skills"
             title="Technical stack"
-            description="Languages, frameworks, databases, security primitives, and testing tools used across shipped projects."
+            description="Languages, frameworks, databases, security primitives, and testing tools used across full-stack projects."
           />
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
