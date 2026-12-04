@@ -1,0 +1,11 @@
+# QA CHECKLIST (Phase 8)
+- [ ] Every fact matches docs/CONTENT.md; no invented numbers
+- [ ] AuthentixAI labelled "In progress"; Grad-CAM/pipeline marked planned
+- [ ] Responsive: 360, 390, 768, 1024, 1440
+- [ ] Light & dark both polished, AA contrast
+- [ ] Keyboard-only navigation works; focus visible; skip-to-content link
+- [ ] No console errors/warnings; no broken links/images
+- [ ] Lighthouse >= 95 (Perf, A11y, BP, SEO) on mobile
+- [ ] Resume PDF downloads; mailto works; external links rel="noopener noreferrer"
+- [ ] OG image + title + description correct when shared
+- [ ] Playwright smoke tests pass
