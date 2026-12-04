@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { Check, Copy, Download, ExternalLink, Github, Linkedin, Mail } from 'lucide-react'
-import { Button, Card, Container, SectionHeading } from '@/components/ui'
+import { Check, Copy, Github, Mail, Phone } from 'lucide-react'
+import { BlurFade, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
 
+const blueLinkClass =
+  'font-medium text-blue-600 underline decoration-blue-600/60 underline-offset-4 transition-colors hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:text-blue-400 dark:decoration-blue-400/60 dark:hover:text-blue-300'
+
 export function Contact() {
-  const prefersReducedMotion = useReducedMotion()
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState(false)
   const timeoutRef = useRef<number | null>(null)
@@ -54,154 +55,110 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-border py-16 md:py-24"
+      className="pb-20 pt-10 sm:pb-24 sm:pt-12"
     >
       <Container>
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-        >
-          <SectionHeading
-            id="contact-heading"
-            eyebrow="Contact"
-            title="Let's work together"
-            description="Currently available for Full Stack and MERN Stack Developer internships—reach out directly by email or connect below."
-          />
+        <BlurFade delay={0.04}>
+          <div className="relative rounded-2xl border border-border bg-bg px-6 pb-10 pt-12 text-center shadow-sm sm:px-10 sm:pb-12 sm:pt-14 dark:bg-surface">
+            <div
+              aria-hidden="true"
+              className="dot-grid-fade pointer-events-none absolute inset-x-0 top-0 h-28 rounded-t-2xl"
+            />
 
-          <div className="mt-8 space-y-4">
-            <Card className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3.5 sm:items-center">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg text-accent">
-                  <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-mono text-xs text-muted">Email</p>
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="mt-0.5 inline-block break-all rounded text-base font-medium text-text transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                  >
-                    {profile.email}
-                  </a>
-                </div>
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-lg bg-accent px-3.5 py-1 text-xs font-medium text-accent-fg shadow-sm">
+              Contact
+            </div>
+
+            <div className="relative space-y-3">
+              <h2
+                id="contact-heading"
+                className="text-3xl font-bold tracking-tighter text-text sm:text-5xl"
+              >
+                Get in Touch
+              </h2>
+
+              <p className="mx-auto max-w-[520px] text-sm leading-relaxed text-muted sm:text-base">
+                Want to chat? Just shoot me a message on{' '}
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={blueLinkClass}
+                >
+                  LinkedIn
+                </a>{' '}
+                or{' '}
+                <a href={`mailto:${profile.email}`} className={blueLinkClass}>
+                  email
+                </a>{' '}
+                and I&apos;ll respond whenever I can.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-3 text-xs text-muted sm:text-sm">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Mail size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{profile.email}</span>
+                </a>
+
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Github size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{profile.github.replace('https://', '')}</span>
+                </a>
+
+                <a
+                  href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
+                  className="inline-flex items-center gap-1.5 rounded transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Phone size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{profile.phone}</span>
+                </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Button as="a" href={`mailto:${profile.email}`} variant="primary" size="md">
-                  <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>Send email</span>
-                </Button>
-
-                <Button
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+                <button
                   type="button"
                   onClick={handleCopyEmail}
-                  variant="secondary"
-                  size="md"
                   aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   {copied ? (
-                    <Check size={16} strokeWidth={1.75} aria-hidden="true" />
+                    <Check size={13} strokeWidth={2} aria-hidden="true" />
                   ) : (
-                    <Copy size={16} strokeWidth={1.75} aria-hidden="true" />
+                    <Copy size={13} strokeWidth={1.75} aria-hidden="true" />
                   )}
                   <span>{copied ? 'Copied' : 'Copy email'}</span>
-                </Button>
+                </button>
               </div>
-            </Card>
-
-            <div className="grid gap-4 md:grid-cols-3">
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block rounded-xl border border-border bg-surface p-6 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg motion-reduce:hover:translate-y-0"
-              >
-                <div className="flex items-center justify-between text-muted">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-accent">
-                    <Linkedin size={18} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <ExternalLink
-                    size={16}
-                    strokeWidth={1.75}
-                    className="transition-colors group-hover:text-text"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-text group-hover:text-accent">
-                  LinkedIn
-                </h3>
-                <p className="mt-1 font-mono text-xs text-muted">Connect professionally</p>
-              </a>
-
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block rounded-xl border border-border bg-surface p-6 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg motion-reduce:hover:translate-y-0"
-              >
-                <div className="flex items-center justify-between text-muted">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-accent">
-                    <Github size={18} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <ExternalLink
-                    size={16}
-                    strokeWidth={1.75}
-                    className="transition-colors group-hover:text-text"
-                    aria-hidden="true"
-                  />
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-text group-hover:text-accent">
-                  GitHub
-                </h3>
-                <p className="mt-1 font-mono text-xs text-muted">
-                  {profile.github.replace('https://', '')}
-                </p>
-              </a>
-
-              <a
-                href={profile.resumeUrl}
-                download="Muhammad_Arham.pdf"
-                className="group block rounded-xl border border-border bg-surface p-6 transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg motion-reduce:hover:translate-y-0"
-              >
-                <div className="flex items-center justify-between text-muted">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-bg text-accent">
-                    <Download size={18} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs text-muted">PDF</span>
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-text group-hover:text-accent">
-                  Download resume
-                </h3>
-                <p className="mt-1 font-mono text-xs text-muted">Muhammad_Arham.pdf</p>
-              </a>
             </div>
           </div>
+        </BlurFade>
 
-          <div
-            role="status"
-            aria-live="polite"
-            className="fixed bottom-5 left-4 right-4 z-50 sm:left-auto sm:right-5"
-          >
-            {(copied || copyError) && (
-              <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text shadow-sm">
-                {copied ? (
-                  <>
-                    <Check
-                      size={16}
-                      strokeWidth={1.75}
-                      className="text-accent"
-                      aria-hidden="true"
-                    />
-                    <span>Email copied to clipboard</span>
-                  </>
-                ) : (
-                  <span>Could not copy email—use {profile.email}</span>
-                )}
-              </div>
-            )}
-          </div>
-        </motion.div>
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-24 left-4 right-4 z-50 sm:left-auto sm:right-5"
+        >
+          {(copied || copyError) && (
+            <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text shadow-sm">
+              {copied ? (
+                <>
+                  <Check size={16} strokeWidth={1.75} className="text-text" aria-hidden="true" />
+                  <span>Email copied to clipboard</span>
+                </>
+              ) : (
+                <span>Could not copy email—use {profile.email}</span>
+              )}
+            </div>
+          )}
+        </div>
       </Container>
     </section>
   )

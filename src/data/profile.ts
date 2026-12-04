@@ -3,9 +3,9 @@ export const profile = {
   titles: ['MERN Stack Developer', 'Full Stack Developer', 'Software Engineering Student'],
   location: 'Lahore, Punjab, Pakistan',
   email: 'muhammadarham0372@gmail.com',
+  phone: '+92-345-9725016',
   linkedin: 'https://linkedin.com/in/muhammad-arham-bhatti-b342062a0',
   github: 'https://github.com/Arham38',
-  resumeUrl: '/Muhammad_Arham.pdf',
   availability: 'Open to Full Stack / MERN Stack internships',
   summary:
     'Final-year Software Engineering student at the University of Central Punjab and MERN Stack Developer building full-stack web applications with React.js, Node.js, Express.js, MongoDB, and PostgreSQL (Supabase). Experienced in RESTful APIs, JWT authentication, Role-Based Access Control (RBAC), and automated testing (Jest, Vitest, Playwright).',

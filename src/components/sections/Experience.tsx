@@ -1,92 +1,134 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { ExternalLink, Github } from 'lucide-react'
-import { Badge, Button, Card, Container, SectionHeading, Tag } from '@/components/ui'
+import { useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { Briefcase, ChevronRight, ExternalLink, Github } from 'lucide-react'
+import { BlurFade, Container } from '@/components/ui'
 import { experience } from '@/data/experience'
+import { cn } from '@/lib/cn'
+import type { Role } from '@/types'
 
-export function Experience() {
+function ExperienceItem({ role, delay }: { role: Role; delay: number }) {
+  const [isExpanded, setIsExpanded] = useState(false)
   const prefersReducedMotion = useReducedMotion()
+  const panelId = `exp-panel-${role.company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-heading"
-      className="border-t border-border py-16 md:py-24"
-    >
-      <Container>
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
+    <BlurFade delay={delay}>
+      <div className="group">
+        <button
+          type="button"
+          onClick={() => setIsExpanded((prev) => !prev)}
+          aria-expanded={isExpanded}
+          aria-controls={panelId}
+          className="flex w-full items-start gap-3.5 rounded-lg py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:gap-4"
         >
-          <SectionHeading
-            id="experience-heading"
-            eyebrow="Experience"
-            title="Work history"
-            description="Client engineering experience building full-stack web software."
-          />
-
-          <div className="relative mt-8 space-y-8 pl-6 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-border sm:pl-8">
-            {experience.map((role) => (
-              <div key={`${role.company}-${role.period}`} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-6 top-7 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg sm:-left-8"
-                />
-
-                <Card>
-                  <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="text-xl font-semibold tracking-[-0.02em] text-text">
-                          {role.title}
-                        </h3>
-                        <Badge variant="accent">{role.type}</Badge>
-                      </div>
-                      <p className="mt-1 text-sm font-medium text-muted">{role.company}</p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono text-xs text-muted">{role.period}</span>
-                      {role.link && (
-                        <Button
-                          as="a"
-                          href={role.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          variant="secondary"
-                          size="sm"
-                        >
-                          <Github size={15} strokeWidth={1.75} aria-hidden="true" />
-                          <span>Repository</span>
-                          <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-
-                  <ul className="mt-5 space-y-2.5 text-sm leading-6 text-muted sm:text-base sm:leading-7">
-                    {role.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-border pt-4">
-                    {role.stack.map((tech) => (
-                      <Tag key={tech}>{tech}</Tag>
-                    ))}
-                  </div>
-                </Card>
-              </div>
-            ))}
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-text ring-1 ring-border/60 ring-offset-2 ring-offset-bg sm:h-12 sm:w-12">
+            <Briefcase size={20} strokeWidth={1.75} aria-hidden="true" />
           </div>
-        </motion.div>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-1">
+                  <h3 className="text-sm font-semibold tracking-tight text-text sm:text-base">
+                    {role.company}
+                  </h3>
+                  <ChevronRight
+                    size={15}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className={cn(
+                      'shrink-0 text-muted transition-transform duration-200 ease-out group-hover:text-text',
+                      isExpanded ? 'rotate-90 text-text' : 'rotate-0',
+                    )}
+                  />
+                </div>
+                <p className="mt-0.5 text-xs text-muted sm:text-sm">{role.title}</p>
+              </div>
+
+              <span className="shrink-0 text-xs tabular-nums text-muted sm:text-right sm:text-sm">
+                {role.period}
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {isExpanded && (
+            <motion.div
+              id={panelId}
+              initial={
+                prefersReducedMotion ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 }
+              }
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden pl-[58px] sm:pl-[64px]"
+            >
+              <div className="pb-2 pt-2.5">
+                <ul className="space-y-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+                  {role.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                  <li className="flex items-start gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted"
+                    />
+                    <span>
+                      <span className="font-medium text-text">Stack:</span> {role.stack.join(', ')}.
+                    </span>
+                  </li>
+                </ul>
+
+                {role.link && (
+                  <a
+                    href={role.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded text-xs font-medium text-text underline decoration-muted/50 underline-offset-4 hover:decoration-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  >
+                    <Github size={13} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{role.link.replace('https://', '')}</span>
+                    <ExternalLink size={11} strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </BlurFade>
+  )
+}
+
+export function Experience() {
+  return (
+    <section id="experience" aria-labelledby="experience-heading" className="py-6 sm:py-8">
+      <Container className="space-y-4">
+        <BlurFade delay={0.04}>
+          <h2
+            id="experience-heading"
+            className="text-xl font-bold tracking-tight text-text sm:text-2xl"
+          >
+            Work Experience
+          </h2>
+        </BlurFade>
+
+        <div className="space-y-4">
+          {experience.map((role, index) => (
+            <ExperienceItem
+              key={`${role.company}-${role.period}`}
+              role={role}
+              delay={0.08 + index * 0.05}
+            />
+          ))}
+        </div>
       </Container>
     </section>
   )

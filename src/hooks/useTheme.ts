@@ -4,11 +4,6 @@ export type Theme = 'light' | 'dark'
 
 const THEME_STORAGE_KEY = 'theme'
 
-function getSystemTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
 function getStoredTheme(): Theme | null {
   if (typeof window === 'undefined') return null
   try {
@@ -24,7 +19,7 @@ function getInitialTheme(): Theme {
     const attr = document.documentElement.getAttribute('data-theme')
     if (attr === 'light' || attr === 'dark') return attr
   }
-  return getStoredTheme() ?? getSystemTheme()
+  return getStoredTheme() ?? 'light'
 }
 
 function applyThemeToDom(theme: Theme) {
@@ -38,20 +33,6 @@ export function useTheme() {
   useEffect(() => {
     applyThemeToDom(theme)
   }, [theme])
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      if (getStoredTheme() === null) {
-        const nextTheme: Theme = event.matches ? 'dark' : 'light'
-        setThemeState(nextTheme)
-      }
-    }
-
-    mediaQuery.addEventListener('change', handleChange)
-    return () => mediaQuery.removeEventListener('change', handleChange)
-  }, [])
 
   const setTheme = useCallback((nextTheme: Theme) => {
     try {

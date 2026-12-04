@@ -2,6 +2,12 @@ export interface Link {
   label: string
   href: string
 }
+
+export interface ProjectImage {
+  src: string
+  alt: string
+}
+
 export interface Project {
   slug: string
   title: string
@@ -12,8 +18,11 @@ export interface Project {
   stack: string[]
   highlights: string[]
   links: { github?: string; live?: string }
-  cover?: string // TODO: add real screenshot path
+  cover?: string
+  coverAlt?: string
+  gallery?: ProjectImage[]
 }
+
 export interface Role {
   company: string
   title: string
@@ -23,6 +32,7 @@ export interface Role {
   stack: string[]
   link?: string
 }
+
 export interface SkillGroup {
   group: string
   items: string[]

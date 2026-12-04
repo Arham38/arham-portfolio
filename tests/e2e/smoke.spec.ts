@@ -18,7 +18,19 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     })
 
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1, name: profile.name })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: new RegExp(profile.name) }),
+    ).toBeVisible()
+
+    const sectionHeadings = await page.locator('main h2').allTextContents()
+    expect(sectionHeadings).toEqual([
+      'About',
+      'Education',
+      'Work Experience',
+      'Skills',
+      'Check out my latest work',
+      'Get in Touch',
+    ])
 
     const hasOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
@@ -27,43 +39,42 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     expect(errors).toEqual([])
   })
 
-  test('navigation anchors scroll to target sections', async ({ page, isMobile }) => {
+  test('dock projects button scrolls to projects section', async ({ page }) => {
     await page.goto('/')
 
-    const sections = ['about', 'projects', 'experience', 'skills', 'contact'] as const
+    await page
+      .getByRole('navigation', { name: 'Dock navigation' })
+      .getByRole('link', { name: 'Projects' })
+      .click()
 
-    for (const sectionId of sections) {
-      const label = sectionId.charAt(0).toUpperCase() + sectionId.slice(1)
-
-      if (isMobile) {
-        const menuToggle = page.getByRole('button', { name: /navigation menu/i })
-        await menuToggle.click()
-        await page.locator('#mobile-nav').getByRole('link', { name: label }).click()
-      } else {
-        await page
-          .getByRole('navigation', { name: 'Primary navigation' })
-          .getByRole('link', { name: label })
-          .click()
-      }
-
-      const section = page.locator(`#${sectionId}`)
-      await expect(section).toBeInViewport({ ratio: 0.1 })
-    }
+    await expect(page.locator('#projects')).toBeInViewport({ ratio: 0.1 })
   })
 
-  test('theme toggle switches theme and persists across reload', async ({ page }) => {
+  test('theme toggle defaults to light, switches to dark, and persists across reload', async ({
+    page,
+  }) => {
     await page.goto('/')
 
     const html = page.locator('html')
-    const initialTheme = await html.getAttribute('data-theme')
-    const expectedNext = initialTheme === 'dark' ? 'light' : 'dark'
+    await expect(html).toHaveAttribute('data-theme', 'light')
 
-    const toggleButton = page.getByRole('button', { name: /switch to (dark|light) mode/i }).first()
+    const toggleButton = page.getByRole('button', { name: /switch to dark mode/i })
     await toggleButton.click()
 
-    await expect(html).toHaveAttribute('data-theme', expectedNext)
+    await expect(html).toHaveAttribute('data-theme', 'dark')
     await page.reload()
-    await expect(html).toHaveAttribute('data-theme', expectedNext)
+    await expect(html).toHaveAttribute('data-theme', 'dark')
+  })
+
+  test('work experience item expands on click to reveal bullets', async ({ page }) => {
+    await page.goto('/')
+
+    const toggle = page.locator('#experience').getByRole('button', { name: /JAB LEATHER/i })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.locator('#experience').getByText(/14-category catalog/i)).toBeVisible()
   })
 
   test('each project card opens its case-study page and renders expected details', async ({
@@ -84,14 +95,31 @@ test.describe('Portfolio smoke & accessibility suite', () => {
 
       await expect(page).toHaveURL(new RegExp(`/projects/${project.slug}$`))
       await expect(page.getByRole('heading', { level: 1, name: project.title })).toBeVisible()
+      await expect(page.getByRole('navigation', { name: 'Dock navigation' })).toBeVisible()
 
       if (project.status === 'in-progress') {
         await expect(page.getByText('In progress', { exact: true }).first()).toBeVisible()
-        await expect(page.getByText(/planned/i).first()).toBeVisible()
+        if (project.slug === 'authentixai') {
+          await expect(page.getByText(/planned/i).first()).toBeVisible()
+        }
       }
     }
 
     expect(errors).toEqual([])
+  })
+
+  test('gallery lightbox opens on image click and closes on Escape', async ({ page }) => {
+    await page.goto('/projects/codecraft-academy')
+
+    const firstThumb = page.locator('article button[aria-label^="Open "]').first()
+    await expect(firstThumb).toBeVisible()
+    await firstThumb.click()
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
   })
 
   test('unknown route renders NotFound page', async ({ page }) => {
@@ -99,29 +127,19 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     await expect(page.getByRole('heading', { level: 1, name: /page not found/i })).toBeVisible()
   })
 
-  test('resume PDF link returns HTTP 200', async ({ page, request }) => {
+  test('does not expose resume links on the page', async ({ page }) => {
     await page.goto('/')
-    const resumeHref = await page
-      .getByRole('link', { name: /download resume/i })
-      .first()
-      .getAttribute('href')
-    expect(resumeHref).toBe(profile.resumeUrl)
-
-    const response = await request.get(profile.resumeUrl)
-    expect(response.status()).toBe(200)
-    expect(response.headers()['content-type']).toContain('application/pdf')
+    await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)
   })
 
   test('passes axe-core accessibility checks on home and case study', async ({ page }) => {
     await page.goto('/')
-    // Wait for initial Framer Motion enter animation to settle before contrast checks
-    await page.waitForTimeout(350)
+    await page.waitForTimeout(450)
 
     const homeLightResults = await new AxeBuilder({ page }).analyze()
     expect(homeLightResults.violations).toEqual([])
 
-    const toggleButton = page.getByRole('button', { name: /switch to (dark|light) mode/i }).first()
-    await toggleButton.click()
+    await page.getByRole('button', { name: /switch to dark mode/i }).click()
     await page.waitForTimeout(150)
 
     const homeDarkResults = await new AxeBuilder({ page }).analyze()

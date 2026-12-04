@@ -1,8 +1,8 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github, Globe } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Seo } from '@/components/layout'
 import { Gallery, ProjectMeta, TechStack } from '@/components/project'
-import { Button, Card, Container } from '@/components/ui'
+import { Button, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { NotFound } from '@/pages/NotFound'
@@ -30,133 +30,122 @@ export function ProjectDetail() {
         type="article"
       />
 
-      <article className="py-16 md:py-24">
-        <Container className="space-y-10">
+      <article className="py-12 sm:py-16">
+        <Container className="space-y-8">
           <div>
             <Button as="link" to="/#projects" variant="ghost" size="sm" className="-ml-3">
               <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>Back to projects</span>
             </Button>
 
-            <div className="mt-6">
+            <div className="mt-5">
               <ProjectMeta period={project.period} type={project.type} status={project.status} />
             </div>
 
-            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-text sm:text-4xl">
+            <h1 className="mt-3 text-3xl font-bold tracking-tighter text-text sm:text-4xl">
               {project.title}
             </h1>
-            <p className="mt-3 max-w-prose text-base leading-7 text-muted">{project.tagline}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              {project.tagline}
+            </p>
+
+            {hasLinks && (
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                {project.links.live && (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  >
+                    <Globe size={13} strokeWidth={2} aria-hidden="true" />
+                    <span>Website</span>
+                    <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
+                  </a>
+                )}
+                {project.links.github && (
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  >
+                    <Github size={13} strokeWidth={2} aria-hidden="true" />
+                    <span>Source on GitHub</span>
+                    <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
-          <Gallery title={project.title} cover={project.cover} />
+          <Gallery
+            title={project.title}
+            cover={project.cover}
+            coverAlt={project.coverAlt}
+            images={project.gallery}
+          />
 
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="space-y-8 lg:col-span-8">
-              <section aria-labelledby="overview-heading">
-                <h2
-                  id="overview-heading"
-                  className="text-xl font-semibold tracking-[-0.02em] text-text"
-                >
-                  Overview
-                </h2>
-                <p className="mt-3 max-w-prose text-base leading-7 text-muted">
-                  {project.tagline} ({project.type}, {project.period}).
+          <div className="space-y-8">
+            <section aria-labelledby="overview-heading">
+              <h2 id="overview-heading" className="text-xl font-bold tracking-tight text-text">
+                Overview
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+                {project.tagline} ({project.type}, {project.period}).
+              </p>
+              {project.status === 'in-progress' && (
+                <p className="mt-3 rounded-xl border border-border bg-surface px-4 py-3 text-xs leading-relaxed text-muted sm:text-sm">
+                  This project is currently <strong className="text-text">in progress</strong>
+                  {project.slug === 'authentixai'
+                    ? '. The stack and AI pipeline items—including Grad-CAM explainability—are planned and not yet implemented.'
+                    : ' and actively under development.'}
                 </p>
-                {project.status === 'in-progress' && (
-                  <p className="mt-3 max-w-prose rounded-lg border border-border bg-surface px-4 py-3 text-sm leading-6 text-muted">
-                    This project is currently <strong className="text-text">in progress</strong>.
-                    The stack and AI pipeline items—including Grad-CAM explainability—are planned
-                    and not yet implemented.
-                  </p>
-                )}
-              </section>
-
-              <section aria-labelledby="features-heading">
-                <h2
-                  id="features-heading"
-                  className="text-xl font-semibold tracking-[-0.02em] text-text"
-                >
-                  Key features
-                </h2>
-                <ul className="mt-4 space-y-3">
-                  {project.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex items-start gap-3 text-base leading-7 text-muted"
-                    >
-                      <CheckCircle2
-                        size={18}
-                        strokeWidth={1.75}
-                        className="mt-1.5 shrink-0 text-accent"
-                        aria-hidden="true"
-                      />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-
-            <aside className="space-y-6 lg:col-span-4">
-              <Card>
-                <TechStack stack={project.stack} />
-              </Card>
-
-              {hasLinks && (
-                <Card>
-                  <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">Links</h2>
-                  <div className="mt-4 flex flex-col gap-2.5">
-                    {project.links.github && (
-                      <Button
-                        as="a"
-                        href={project.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="secondary"
-                        className="w-full justify-between"
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Github size={16} strokeWidth={1.75} aria-hidden="true" />
-                          <span>Source on GitHub</span>
-                        </span>
-                        <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
-                      </Button>
-                    )}
-
-                    {project.links.live && (
-                      <Button
-                        as="a"
-                        href={project.links.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="primary"
-                        className="w-full justify-between"
-                      >
-                        <span>Live deployment</span>
-                        <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
-                      </Button>
-                    )}
-                  </div>
-                </Card>
               )}
-            </aside>
+            </section>
+
+            <section aria-labelledby="features-heading">
+              <h2 id="features-heading" className="text-xl font-bold tracking-tight text-text">
+                Key features
+              </h2>
+              <ul className="mt-3 space-y-2.5">
+                {project.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-muted sm:text-base"
+                  >
+                    <CheckCircle2
+                      size={16}
+                      strokeWidth={1.75}
+                      className="mt-1 shrink-0 text-text"
+                      aria-hidden="true"
+                    />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="rounded-2xl border border-border bg-surface p-5">
+              <TechStack stack={project.stack} />
+            </section>
           </div>
 
           <nav
             aria-label="Project navigation"
-            className="grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+            className="grid gap-4 border-t border-border pt-6 sm:grid-cols-2"
           >
             <div>
               {prevProject && (
                 <Link
                   to={`/projects/${prevProject.slug}`}
-                  className="group flex flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className="group flex flex-col rounded-2xl border border-border bg-bg p-4 shadow-sm transition-colors hover:border-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:bg-surface"
                 >
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
                     <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
                     <span>Previous project</span>
                   </span>
-                  <span className="mt-1.5 text-sm font-semibold text-text transition-colors group-hover:text-accent">
+                  <span className="mt-1 text-sm font-semibold tracking-tight text-text">
                     {prevProject.title}
                   </span>
                 </Link>
@@ -167,13 +156,13 @@ export function ProjectDetail() {
               {nextProject && (
                 <Link
                   to={`/projects/${nextProject.slug}`}
-                  className="group flex flex-col items-end rounded-xl border border-border bg-surface p-4 text-right transition-colors hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className="group flex flex-col items-end rounded-2xl border border-border bg-bg p-4 text-right shadow-sm transition-colors hover:border-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:bg-surface"
                 >
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
                     <span>Next project</span>
                     <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
                   </span>
-                  <span className="mt-1.5 text-sm font-semibold text-text transition-colors group-hover:text-accent">
+                  <span className="mt-1 text-sm font-semibold tracking-tight text-text">
                     {nextProject.title}
                   </span>
                 </Link>
