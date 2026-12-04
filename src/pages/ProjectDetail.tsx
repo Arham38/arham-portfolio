@@ -96,9 +96,10 @@ export function ProjectDetail() {
               </p>
               {project.status === 'in-progress' && (
                 <p className="mt-3 rounded-xl border border-border bg-surface px-4 py-3 text-xs leading-relaxed text-muted sm:text-sm">
-                  This project is currently <strong className="text-text">in progress</strong>. The
-                  stack and AI pipeline items—including Grad-CAM explainability—are planned and not
-                  yet implemented.
+                  This project is currently <strong className="text-text">in progress</strong>
+                  {project.slug === 'authentixai'
+                    ? '. The stack and AI pipeline items—including Grad-CAM explainability—are planned and not yet implemented.'
+                    : ' and actively under development.'}
                 </p>
               )}
             </section>

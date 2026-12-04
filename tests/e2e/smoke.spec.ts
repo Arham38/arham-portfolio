@@ -99,7 +99,9 @@ test.describe('Portfolio smoke & accessibility suite', () => {
 
       if (project.status === 'in-progress') {
         await expect(page.getByText('In progress', { exact: true }).first()).toBeVisible()
-        await expect(page.getByText(/planned/i).first()).toBeVisible()
+        if (project.slug === 'authentixai') {
+          await expect(page.getByText(/planned/i).first()).toBeVisible()
+        }
       }
     }
 

@@ -184,4 +184,64 @@ export const projects: Project[] = [
     cover: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80',
     coverAlt: 'AuthentixAI Deepfake Analyzer AI concept placeholder preview',
   },
+  {
+    slug: 'sliceflow-ai',
+    title: 'SliceFlow AI: Pizza Voice Agent & KDS',
+    status: 'in-progress',
+    tagline:
+      'Multi-tenant restaurant voice ordering and kitchen operations platform pairing an autonomous Vapi.ai phone agent with a real-time Socket.IO Kitchen Display System (KDS), call audit transcripts, integer VAT/pricing, and EU allergen management. In progress.',
+    period: '2026 - Present (Solo)',
+    type: 'Personal project',
+    stack: [
+      'React 19',
+      'Vite',
+      'Node.js',
+      'Express 5',
+      'MongoDB',
+      'Socket.IO',
+      'Vapi.ai',
+      'Playwright',
+    ],
+    highlights: [
+      'Autonomous Vapi.ai voice ordering with dynamic multi-language tenant prompts, tool webhooks (getRestaurantInfo, getMenu, calculateOrder, createOrder), and idempotent call transcript/cost audit logs',
+      'Real-time 4-stage Kanban Kitchen Display System (KDS) over tenant-scoped Socket.IO rooms with urgency timers, audio chime alerts, and light/dark themes',
+      'European pricing & compliance: integer cents/pence storage, inclusive/exclusive VAT calculation, 14 official EU allergens, multilingual menu translations, and reusable modifier groups',
+      'Multi-tenant JWT + RBAC isolation (superadmin, admin, staff), E.164 phone validation (libphonenumber-js), and IANA timezone opening-hour evaluation',
+      'Automated backend unit/API integration tests (node --test), Socket.IO room isolation tests, and Playwright E2E coverage',
+    ],
+    // TODO(owner): repo https://github.com/Arham38/pizza-voice-agent is currently private; add github link if made public
+    links: {},
+    cover: '/images/projects/sliceflow-ai/02-order-board-light.png',
+    coverAlt: 'SliceFlow AI real-time Kitchen Display System orders board in light mode',
+    gallery: [
+      {
+        src: '/images/projects/sliceflow-ai/02-order-board-light.png',
+        alt: 'SliceFlow AI real-time Kanban Kitchen Display System orders board (light theme)',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/03-order-board-dark.png',
+        alt: 'SliceFlow AI real-time Kanban Kitchen Display System orders board (dark theme)',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/06-call-history.png',
+        alt: 'SliceFlow AI call history view tracking incoming AI telephony sessions and linked orders',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/07-transcript-drawer.png',
+        alt: 'SliceFlow AI call transcript and summary drawer showing AI phone ordering conversation',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/04-menu-management.png',
+        alt: 'SliceFlow AI menu and modifier management with category filters and stock toggles',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/05-menu-modal.png',
+        alt: 'SliceFlow AI menu item editor modal with EU allergen checkboxes and translations',
+      },
+      {
+        src: '/images/projects/sliceflow-ai/01-login.png',
+        alt: 'SliceFlow AI Kitchen Hub authentication screen',
+      },
+    ],
+  },
 ]
