@@ -19,10 +19,10 @@ export function Hero() {
   return (
     <section className="pb-10 pt-16 sm:pb-12 sm:pt-24">
       <Container>
-        <div className="flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center sm:gap-8">
-          <div className="flex-1 space-y-2.5">
+        <div className="flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center sm:gap-6">
+          <div className="min-w-0 flex-1 space-y-2.5">
             <BlurFade inView={false} delay={0.04}>
-              <h1 className="text-3xl font-bold tracking-tighter text-text sm:text-5xl sm:leading-[1.08]">
+              <h1 className="whitespace-nowrap text-[clamp(1.35rem,6vw,2.45rem)] font-bold leading-[1.1] tracking-tighter text-text sm:text-[clamp(1.85rem,4.6vw,2.45rem)]">
                 Hi, I&apos;m {profile.name}
               </h1>
             </BlurFade>
