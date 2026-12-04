@@ -26,7 +26,7 @@ export function Footer() {
           <p className="text-sm font-medium text-text">
             &copy; {currentYear} {profile.name}
           </p>
-          <p className="mt-1 text-xs text-muted">{profile.location}</p>
+          <p className="mt-1 text-xs text-muted">Built with React, Vite &amp; Tailwind</p>
         </div>
 
         <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2">
