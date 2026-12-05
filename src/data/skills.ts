@@ -9,6 +9,7 @@ export const skills: SkillGroup[] = [
     group: 'Frontend',
     items: [
       'React.js',
+      'Next.js',
       'Vite',
       'Redux Toolkit',
       'React Router',
@@ -17,7 +18,6 @@ export const skills: SkillGroup[] = [
       'React Hook Form',
       'Formik',
       'Yup',
-      'Zod',
       'Responsive Design',
       'SPA',
     ],
@@ -42,15 +42,12 @@ export const skills: SkillGroup[] = [
   },
   { group: 'Security', items: ['JWT', 'RBAC', 'bcrypt', 'Helmet', 'Supabase Auth'] },
   {
-    group: 'Testing',
-    items: [
-      'Jest',
-      'Supertest',
-      'Vitest',
-      'Playwright (E2E)',
-      'Postman',
-      'Unit & Integration Testing',
-    ],
+    group: 'Machine Learning & Data',
+    items: ['Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+  },
+  {
+    group: 'DevOps & Testing',
+    items: ['DevOps', 'Docker', 'Supertest', 'Vitest', 'Postman', 'Unit & Integration Testing'],
   },
   { group: 'Tools & Practices', items: ['Git', 'GitHub', 'Agile/Scrum', 'SDLC', 'DSA', 'OOP'] },
 ]
@@ -72,10 +69,15 @@ export const skillPillNames = [
   'Git',
   'GitHub',
   'Postman',
-  'Jest',
-  'Playwright',
   'Vite',
-  'Zod',
+  'DevOps',
+  'Docker',
+  'Machine Learning',
+  'Scikit-learn',
+  'Pandas',
+  'NumPy',
+  'Matplotlib',
+  'Seaborn',
 ] as const
 
 export type SkillPillName = (typeof skillPillNames)[number]

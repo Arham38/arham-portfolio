@@ -1,25 +1,28 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { IconType } from 'react-icons'
-import { FaJava, FaMasksTheater } from 'react-icons/fa6'
+import { FaInfinity, FaJava } from 'react-icons/fa6'
+import { LuBrainCircuit, LuChartLine, LuChartScatter } from 'react-icons/lu'
 import {
+  SiDocker,
   SiExpress,
   SiGit,
   SiGithub,
   SiJavascript,
-  SiJest,
   SiMongodb,
   SiNextdotjs,
   SiNodedotjs,
+  SiNumpy,
+  SiPandas,
   SiPostgresql,
   SiPostman,
   SiPython,
   SiReact,
   SiRedux,
+  SiScikitlearn,
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
   SiVite,
-  SiZod,
 } from 'react-icons/si'
 import { BlurFade, Container } from '@/components/ui'
 import { skillPillNames, type SkillPillName } from '@/data/skills'
@@ -41,10 +44,15 @@ const SKILL_ICON_MAP: Record<SkillPillName, { icon: IconType; colorClass: string
   Git: { icon: SiGit, colorClass: 'text-[#F05032]' },
   GitHub: { icon: SiGithub, colorClass: 'text-text' },
   Postman: { icon: SiPostman, colorClass: 'text-[#FF6C37]' },
-  Jest: { icon: SiJest, colorClass: 'text-[#C21325] dark:text-[#F43F5E]' },
-  Playwright: { icon: FaMasksTheater, colorClass: 'text-[#2EAD33] dark:text-[#4ADE80]' },
   Vite: { icon: SiVite, colorClass: 'text-[#646CFF] dark:text-[#A5B4FC]' },
-  Zod: { icon: SiZod, colorClass: 'text-[#2563EB] dark:text-[#60A5FA]' },
+  DevOps: { icon: FaInfinity, colorClass: 'text-[#0284C7] dark:text-[#38BDF8]' },
+  Docker: { icon: SiDocker, colorClass: 'text-[#2496ED] dark:text-[#38BDF8]' },
+  'Machine Learning': { icon: LuBrainCircuit, colorClass: 'text-[#7C3AED] dark:text-[#A78BFA]' },
+  'Scikit-learn': { icon: SiScikitlearn, colorClass: 'text-[#F7931E] dark:text-[#FBBF24]' },
+  Pandas: { icon: SiPandas, colorClass: 'text-[#150458] dark:text-[#818CF8]' },
+  NumPy: { icon: SiNumpy, colorClass: 'text-[#2563EB] dark:text-[#60A5FA]' },
+  Matplotlib: { icon: LuChartLine, colorClass: 'text-[#0369A1] dark:text-[#38BDF8]' },
+  Seaborn: { icon: LuChartScatter, colorClass: 'text-[#0D9488] dark:text-[#2DD4BF]' },
 }
 
 export function Skills() {
