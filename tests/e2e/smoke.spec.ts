@@ -31,6 +31,7 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     })
     expect(h1Metrics.visualLines).toBe(1)
     expect(h1Metrics.overflows).toBe(false)
+    await expect(page.getByText(profile.location)).toBeVisible()
 
     await expect(
       page.locator('#about').getByRole('link', { name: 'University of Central Punjab' }),
