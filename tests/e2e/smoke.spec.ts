@@ -163,6 +163,23 @@ test.describe('Portfolio smoke & accessibility suite', () => {
 
     const instagramLink = page.locator('#contact').getByRole('link', { name: /@muhammad_arham_bhatti/i })
     await expect(instagramLink).toHaveAttribute('href', profile.instagram)
+
+    const skillsSection = page.locator('#skills')
+    for (const removed of ['Jest', 'Playwright', 'Zod']) {
+      await expect(skillsSection.getByText(removed, { exact: true })).toHaveCount(0)
+    }
+    for (const added of [
+      'DevOps',
+      'Docker',
+      'Machine Learning',
+      'Scikit-learn',
+      'Pandas',
+      'NumPy',
+      'Matplotlib',
+      'Seaborn',
+    ]) {
+      await expect(skillsSection.getByText(added, { exact: true })).toBeVisible()
+    }
   })
 
   test('passes axe-core accessibility checks on home and case study', async ({ page }) => {
