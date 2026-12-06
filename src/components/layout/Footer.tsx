@@ -10,7 +10,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-border bg-bg pb-24 pt-8">
+    <footer className="relative z-10 border-t border-border bg-bg pb-24 pt-8">
       <Container className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm font-medium text-text">
           &copy; {currentYear} {profile.name}

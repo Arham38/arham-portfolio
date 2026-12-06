@@ -1,7 +1,9 @@
 import { useEffect, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop'
 import { Dock } from '@/components/layout/Dock'
 import { Footer } from '@/components/layout/Footer'
+import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { SkipToContent } from '@/components/layout/SkipToContent'
 
 export interface LayoutProps {
@@ -26,12 +28,10 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-bg text-text">
-      <div
-        aria-hidden="true"
-        className="dot-grid-fade pointer-events-none absolute inset-x-0 top-0 h-56 sm:h-72"
-      />
+      <ScrollProgress />
+      <AmbientBackdrop />
       <SkipToContent />
-      <main id="main-content" tabIndex={-1} className="relative flex-1 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 focus:outline-none">
         {children}
       </main>
       <Footer />

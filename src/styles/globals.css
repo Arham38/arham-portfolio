@@ -13,6 +13,9 @@
   --color-accent-hover: 39 39 42;
   --color-accent-soft: 244 244 245;
   --color-accent-fg: 255 255 255;
+  --glow-primary: 59 130 246 / 0.085;
+  --glow-secondary: 168 85 247 / 0.065;
+  --spotlight-color: 24 24 27 / 0.05;
 }
 
 [data-theme='dark'] {
@@ -25,6 +28,9 @@
   --color-accent-hover: 228 228 231;
   --color-accent-soft: 39 39 42;
   --color-accent-fg: 9 9 11;
+  --glow-primary: 56 189 248 / 0.11;
+  --glow-secondary: 129 140 248 / 0.1;
+  --spotlight-color: 250 250 250 / 0.065;
 }
 
 @layer base {
@@ -53,9 +59,113 @@
   }
 }
 
+@keyframes dot-grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 32px 32px;
+  }
+}
+
+@keyframes orb-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, 24px, 0) scale(1.06);
+  }
+}
+
+@keyframes orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-34px, 30px, 0) scale(0.95);
+  }
+}
+
+@keyframes meteor-glide {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.7;
+  }
+  65% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-480px);
+    opacity: 0;
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.055);
+    opacity: 0.85;
+  }
+}
+
 .dot-grid-fade {
   background-image: radial-gradient(rgb(var(--color-muted) / 0.28) 1px, transparent 1px);
   background-size: 16px 16px;
+  animation: dot-grid-drift 28s linear infinite;
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ambient-orb-a {
+  background: radial-gradient(circle, rgb(var(--glow-primary)) 0%, transparent 68%);
+  animation: orb-drift-a 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-orb-b {
+  background: radial-gradient(circle, rgb(var(--glow-secondary)) 0%, transparent 70%);
+  animation: orb-drift-b 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.meteor-streak {
+  position: absolute;
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgb(var(--color-muted) / 0.55) 0%, transparent 100%);
+  animation: meteor-glide 13s ease-in-out infinite;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.avatar-halo {
+  animation: halo-breathe 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.card-spotlight {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(var(--spotlight-color)),
+    transparent 75%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-grid-fade,
+  .ambient-orb-a,
+  .ambient-orb-b,
+  .meteor-streak,
+  .avatar-halo {
+    animation: none !important;
+  }
 }
