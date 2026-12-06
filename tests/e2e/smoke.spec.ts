@@ -189,6 +189,9 @@ test.describe('Portfolio smoke & accessibility suite', () => {
         .locator('#projects')
         .getByRole('link', { name: 'ShopHub: MERN E-Commerce Store website' }),
     ).toHaveAttribute('href', 'https://shophub-arham.vercel.app/')
+    await expect(
+      page.locator('#projects').getByRole('link', { name: 'ProShop eCommerce Platform website' }),
+    ).toHaveAttribute('href', 'https://proshop-umber.vercel.app')
   })
 
   test('passes axe-core accessibility checks on home and case study', async ({ page }) => {
