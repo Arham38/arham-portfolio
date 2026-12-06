@@ -180,6 +180,10 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     ]) {
       await expect(skillsSection.getByText(added, { exact: true })).toBeVisible()
     }
+
+    await expect(
+      page.locator('#projects').getByRole('link', { name: 'Flight Ticket Booking App website' }),
+    ).toHaveAttribute('href', 'https://flight-ticket-booking-arham.vercel.app/home')
   })
 
   test('passes axe-core accessibility checks on home and case study', async ({ page }) => {

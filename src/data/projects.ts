@@ -310,7 +310,10 @@ export const projects: Project[] = [
       'Interactive map integration (@react-google-maps/api and Leaflet) plus responsive destination cards',
       'Lazy-loaded React Router routes and optimized WebP/video assets',
     ],
-    links: { github: 'https://github.com/Arham38/Flight-Ticket-Booking-App' },
+    links: {
+      github: 'https://github.com/Arham38/Flight-Ticket-Booking-App',
+      live: 'https://flight-ticket-booking-arham.vercel.app/home',
+    },
     cover: '/images/projects/flight-booking/cover.jpg',
     coverAlt: 'Flight Ticket Booking App minimalist route search and seat selection preview',
     gallery: [
