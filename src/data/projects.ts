@@ -273,8 +273,10 @@ export const projects: Project[] = [
       'Admin dashboard to create/update/delete catalog products, manage user privileges, and mark customer orders as delivered',
       'Multer image uploads and database seeder scripts for sample products and user accounts',
     ],
-    // TODO(owner): repo homepage https://proshop-mern-rho.vercel.app currently returns 404; add live URL once redeployed
-    links: { github: 'https://github.com/Arham38/proshop_Mern' },
+    links: {
+      github: 'https://github.com/Arham38/proshop_Mern',
+      live: 'https://proshop-umber.vercel.app',
+    },
     cover:
       'https://raw.githubusercontent.com/Arham38/proshop_Mern/main/uploads/Screen%20Shot%202020-09-29%20at%205.50.52%20PM.png',
     coverAlt: 'ProShop eCommerce Platform storefront homepage and product catalog',
