@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, Github, Mail, Phone } from 'lucide-react'
+import { Check, Copy, Download, Github, Mail, Phone } from 'lucide-react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { BlurFade, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
@@ -160,6 +160,15 @@ export function Contact() {
                 >
                   <FaWhatsapp size={14} aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
+                </a>
+
+                <a
+                  href={profile.resumeUrl}
+                  download="Muhammad_Arham.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-text shadow-sm transition-colors hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <Download size={13} strokeWidth={2} aria-hidden="true" />
+                  <span>Download Resume</span>
                 </a>
 
                 <button
