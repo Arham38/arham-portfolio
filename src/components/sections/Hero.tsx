@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MapPin } from 'lucide-react'
+import { Download, MapPin } from 'lucide-react'
 import { BlurFade, Container } from '@/components/ui'
 import { profile } from '@/data/profile'
 
@@ -33,6 +33,17 @@ export function Hero() {
                 MERN Stack Developer &amp; Software Engineering Student. I love building secure,
                 scalable web applications.
               </p>
+            </BlurFade>
+
+            <BlurFade inView={false} delay={0.18} className="pt-1">
+              <a
+                href={profile.resumeUrl}
+                download="Muhammad_Arham.pdf"
+                className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-fg shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                <Download size={13} strokeWidth={2} aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
             </BlurFade>
           </div>
 

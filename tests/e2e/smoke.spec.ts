@@ -151,11 +151,21 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     await expect(page.getByRole('heading', { level: 1, name: /page not found/i })).toBeVisible()
   })
 
-  test('does not expose resume links or footer tech tagline and includes WhatsApp and Instagram', async ({
+  test('verifies resume PDF download, footer, contacts, skills, and live links', async ({
     page,
+    request,
   }) => {
     await page.goto('/')
-    await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0)
+    const resumeHref = await page
+      .getByRole('link', { name: /Download Resume/i })
+      .first()
+      .getAttribute('href')
+    expect(resumeHref).toBe(profile.resumeUrl)
+
+    const response = await request.get(profile.resumeUrl)
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('application/pdf')
+
     await expect(page.getByText(/Built with React, Vite & Tailwind/i)).toHaveCount(0)
 
     const whatsappLink = page.locator('#contact').getByRole('link', { name: /Chat on WhatsApp/i })

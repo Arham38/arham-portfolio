@@ -8,6 +8,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/muhammad-arham-bhatti-b342062a0',
   instagram: 'https://www.instagram.com/muhammad_arham_bhatti?evlk=MXV4dGl3czIxdWxnaQ==',
   github: 'https://github.com/Arham38',
+  resumeUrl: '/Muhammad_Arham.pdf',
   avatar: '/images/profile.jpg',
   availability: 'Open to Full Stack / MERN Stack internships',
   summary:
