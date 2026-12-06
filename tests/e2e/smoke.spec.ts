@@ -184,6 +184,11 @@ test.describe('Portfolio smoke & accessibility suite', () => {
     await expect(
       page.locator('#projects').getByRole('link', { name: 'Flight Ticket Booking App website' }),
     ).toHaveAttribute('href', 'https://flight-ticket-booking-arham.vercel.app/home')
+    await expect(
+      page
+        .locator('#projects')
+        .getByRole('link', { name: 'ShopHub: MERN E-Commerce Store website' }),
+    ).toHaveAttribute('href', 'https://shophub-arham.vercel.app/')
   })
 
   test('passes axe-core accessibility checks on home and case study', async ({ page }) => {

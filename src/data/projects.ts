@@ -347,7 +347,10 @@ export const projects: Project[] = [
       'JWT authentication with bcrypt password hashing and HTTP-only cookies',
       'Admin dashboard for managing products, categories, customers, orders, and image uploads',
     ],
-    links: { github: 'https://github.com/Arham38/MERN-ECommernce-Store' },
+    links: {
+      github: 'https://github.com/Arham38/MERN-ECommernce-Store',
+      live: 'https://shophub-arham.vercel.app/',
+    },
     cover:
       'https://raw.githubusercontent.com/Arham38/MERN-ECommernce-Store/main/docs/screenshots/home.png',
     coverAlt: 'ShopHub MERN E-Commerce Store home page',
