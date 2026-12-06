@@ -80,7 +80,7 @@ export const projects: Project[] = [
   {
     slug: 'jab-leather',
     title: 'JAB LEATHER: Fullstack E-Commerce',
-    status: 'completed',
+    status: 'in-progress',
     tagline:
       'Full-stack leather e-commerce platform & 20-screen Shopify-style admin suite for a Sialkot atelier. Features 14-category taxonomy, USD/PKR currency engine, Supabase Auth + PostgreSQL RLS, atomic create_order RPC, and HMAC-SHA256 webhooks.',
     period: 'Apr 2025 - Present',
