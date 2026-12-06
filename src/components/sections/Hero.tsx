@@ -49,25 +49,31 @@ export function Hero() {
 
           <BlurFade inView={false} delay={0.16} className="shrink-0">
             <div className="flex flex-col items-center gap-2.5">
-              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-border bg-surface shadow-sm ring-2 ring-border/70 ring-offset-2 ring-offset-bg sm:h-28 sm:w-28">
-                {showAvatar ? (
-                  <img
-                    src={profile.avatar}
-                    alt={profile.name}
-                    width={112}
-                    height={112}
-                    decoding="async"
-                    onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
-                ) : (
-                  <span
-                    aria-label={`${profile.name} avatar placeholder`}
-                    className="select-none text-xl font-bold tracking-tighter text-muted sm:text-2xl"
-                  >
-                    {initials}
-                  </span>
-                )}
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="avatar-halo pointer-events-none absolute -inset-1.5 rounded-full border border-muted/25 dark:border-muted/35"
+                />
+                <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-border bg-surface shadow-sm ring-2 ring-border/70 ring-offset-2 ring-offset-bg sm:h-28 sm:w-28">
+                  {showAvatar ? (
+                    <img
+                      src={profile.avatar}
+                      alt={profile.name}
+                      width={112}
+                      height={112}
+                      decoding="async"
+                      onError={() => setImgFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <span
+                      aria-label={`${profile.name} avatar placeholder`}
+                      className="select-none text-xl font-bold tracking-tighter text-muted sm:text-2xl"
+                    >
+                      {initials}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <p className="inline-flex items-center gap-1 whitespace-nowrap text-center text-[11px] font-medium text-muted sm:text-xs">

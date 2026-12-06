@@ -28,6 +28,7 @@ function getProjectInitials(title: string): string {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const initials = getProjectInitials(project.title)
+  const cardRef = useRef<HTMLElement | null>(null)
   const imgRef = useRef<HTMLImageElement | null>(null)
   const [loaded, setLoaded] = useState(false)
   const [hasError, setHasError] = useState(false)
@@ -43,8 +44,24 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   const showImage = Boolean(project.cover) && !hasError
 
+  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
+    const card = cardRef.current
+    if (!card) return
+    const rect = card.getBoundingClientRect()
+    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
+    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+  }
+
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-muted/40 hover:shadow-md motion-reduce:hover:translate-y-0 dark:bg-surface">
+    <article
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-muted/40 hover:shadow-md motion-reduce:hover:translate-y-0 dark:bg-surface"
+    >
+      <div
+        aria-hidden="true"
+        className="card-spotlight pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:hidden"
+      />
       <div className="relative aspect-video w-full overflow-hidden rounded-t-2xl border-b border-border bg-surface">
         {showImage ? (
           <>
